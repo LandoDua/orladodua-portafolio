@@ -11,7 +11,7 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 |------|--------|----------|
 | `/` | Landing (bifurcador) | Split screen: oscuro ↔ claro |
 | `/foto` | Fotógrafo | Clara, minimalista, elegante (stone/crema, serif + sans) |
-| `/dev` | Desarrollador Full-Stack | Oscura, hacker (zinc-950, cyan/rojo, glow) |
+| `/dev` | Desarrollador Full-Stack | Oscura, hacker (zinc-950, cyan/rojo, campo de partículas) |
 
 **Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · Framer Motion · Lucide React · Sanity.io · Vercel (Hobby, $0)
 
@@ -36,7 +36,7 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 12. **Git desde Fase 2:** repo inicializado en Fase 2 con `fotografias/` (393 MB de originales) en `.gitignore`; solo se versiona código y configuración.
 13. **Flujo de ramas y despliegue (2026-10-11):** `main` = producción, `develop` = desarrollo. Repo GitHub `LandoDua/orladodua-portafolio`, proyecto Vercel `orladodua-portafolio` (Hobby). Push a `main` → deploy automático a producción. Env vars de Sanity públicas ya configuradas en Vercel.
 13b. **Apertura del repo (2026-10-22):** auditoría previa limpia (sin `.env*`, tokens, `opencode.json` ni `fotografias/` trackeados; historial sin secretos). `LICENSE` MIT añadido; repo pasado de **privado a público** vía `gh`. `projectId` de Sanity y email ya eran públicos por diseño (el sitio los muestra).
-14. **Pantalla `/dev` coming soon (2026-10-11):** ruta `(dev)/dev/page.tsx` con estética oscura, glow cyan/rojo, enlaces a GitHub/email y botón de vuelta al inicio. No cuenta como inicio de Fase 3.
+14. **Pantalla `/dev` coming soon (2026-10-11):** ruta `(dev)/dev/page.tsx` con estética oscura, acentos cyan/rojo, enlaces a GitHub/email y botón de vuelta al inicio. No cuenta como inicio de Fase 3.
 
 ## 3. Reglas duras
 
@@ -161,19 +161,20 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 
 > **Estado: ✅ COMPLETADA (2026-10-21)** — UI completa + GitHub API real.
 
-- [x] `layout.tsx` oscuro con identidad propia (bg-zinc-950, acentos cyan/rojo, glow, `font-mono` Geist Mono), header sticky y footer con ©/GitHub/email
-- [x] Hero con badge Monitor + h1 con text-shadow glow + subtítulo + botones #proyectos (cyan) y #contacto (rojo), entrada con CSS puro (`.panel-in` / `.panel-in-delay`, visible sin JS)
+- [x] `layout.tsx` oscuro con identidad propia (bg-zinc-950, acentos cyan/rojo, `font-mono` Geist Mono), header sticky y footer con ©/GitHub/email
+- [x] Hero con badge Monitor + h1 + subtítulo + botones #proyectos (cyan) y #contacto (rojo), entrada con CSS puro (`.panel-in` / `.panel-in-delay`, visible sin JS)
 - [x] **`lib/projects.ts`** — fuente única de datos: tipo `TechId` (14 ids), interfaz `Project`, array `PROJECTS[]` con los 4 proyectos reales (Tone Breath, Skull King Scorer, Flora 26, Portafolio Fotográfico)
 - [x] **`<TechBadge />`** — insignia redonda 100% CSS (círculo h-9 w-9, borde `cyan-400/30`, glow `0_0_8px`, `group-hover` intensifica), logo SVG inline de simple-icons (patrón de `github-icon.tsx`), 5–6 por card, siempre visibles **sobre la miniatura** (esquina inferior izquierda), reemplazan a los tags de texto del cuerpo
 - [x] **`<ProjectCard />`** — imagen `next/image` fill aspect-video object-top, gradiente oscuro en base para legibilidad de badges, enlaces Código / Live Demo con iconos Lucide
 - [x] Grid de proyectos (`md:grid-cols-2`) con datos reales verificados (repo/descripción/stack de GitHub; demos con HTTP 200; covers = capturas Playwright de los propios repos + de /foto producción)
 - [x] **Terminal GitHub** (`<GithubTerminal />`): chrome con dots (rojo/cyan/zinc), `$ gh api users/LandoDua` + stats (repos, seguidores, ubicación) y `$ git log --oneline -6` con actividad reciente vía API real, cursor `_` animate-pulse, link al perfil; fallback estático si la API falla
 - [x] **`lib/github.ts`** — fetch cacheado con `"use cache"` + `cacheTag("github")` + `cacheLife("hours")` (rate limit 60/h sin token); filtra tipos de eventos interesantes (push/create/…) y mapea a 6 máximo
-- [x] Contacto `mailto:` con punto de inyección Formspree comentado (misma fórmula que `/foto`), inputs con glow cyan en `:focus`, botón Enviar + link GitHub
+- [x] Contacto `mailto:` con punto de inyección Formspree comentado (misma fórmula que `/foto`), inputs con borde cyan en `:focus`, botón Enviar + link GitHub
 - [x] Entradas animadas con Framer Motion (`Reveal` + `useReducedMotion`, `whileInView` once, stagger 0.08 en el grid)
 - [x] Aislamiento de estilos respetado: zero clases oscuras/neón fuera de `(dev)`
 - [x] Metadata real: "Desarrollo — Orlando Duarte | Full-Stack"
 - [x] **Insignias con logos de tecnología:** 11 SVGs inline de simple-icons v15 (react, typescript, javascript, nextdotjs, vite, tailwindcss, framer, fastapi, sanity, vercel, pwa) + 3 Lucide de respaldo para stacks sin icono simple-icons (Tone.js → AudioWaveform, Zustand → Boxes, Recharts → TrendingUp)
+- [x] **Campo de gravedad (2026-12-07):** `components/dev/gravity-field.tsx`, canvas 2D sin dependencias, fijo detrás de todo `/dev`. Tres capas de puntos (tamaño/opacidad/velocidad), acentos cyan y rojo escasos, el puntero actúa como pozo de gravedad (~260px) y el scroll genera una corriente vertical suave. Intensidad protagonista en el hero y atenuada hasta ~25% al llegar a contacto/footer. `prefers-reduced-motion` dibuja un campo estático, sin JS queda una retícula CSS. Sustituye los glows decorativos retirados en `d4d22ec`.
 - [x] **Tarjeta Portafolio Fotográfico con estética `/foto` (2026-10-22):** `Project.theme?: "photo"`; `ProjectCard` rama clara (`bg-stone-50`, borde stone, título Instrument Serif italic, sin cyan); `TechBadge` variante `mono` (círculo blanco + icono stone-900). Las otras 3 tarjetas intactas (variante `neon`).
 
 **Verificación Fase 3:**

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { EMAIL, GITHUB_URL } from "@/lib/site";
 import { GithubIcon } from "@/components/dev/github-icon";
+import { GravityField } from "@/components/dev/gravity-field";
 import { SectionNav } from "@/components/dev/section-nav";
 
 export const metadata: Metadata = {
@@ -24,6 +25,9 @@ export default async function DevLayout({
 
   return (
     <div className="relative flex min-h-dvh flex-col bg-zinc-950 text-white">
+      {/* Fondo decorativo: deriva de puntos detrás de todo el lado dev. */}
+      <GravityField />
+
       <header className="sticky top-0 z-50 border-b border-zinc-900/80 bg-zinc-950/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Link
@@ -36,9 +40,9 @@ export default async function DevLayout({
         </div>
       </header>
 
-      <main className="relative flex-1">{children}</main>
+      <main className="relative z-10 flex-1">{children}</main>
 
-      <footer className="relative border-t border-zinc-900">
+      <footer className="relative z-10 border-t border-zinc-900">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-zinc-400 sm:flex-row">
           <p>© {year} Orlando Duarte</p>
           <div className="flex items-center gap-6">
