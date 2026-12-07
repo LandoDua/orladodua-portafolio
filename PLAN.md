@@ -38,9 +38,9 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 13b. **Apertura del repo (2026-10-22):** auditoría previa limpia (sin `.env*`, tokens, `opencode.json` ni `fotografias/` trackeados; historial sin secretos). `LICENSE` MIT añadido; repo pasado de **privado a público** vía `gh`. `projectId` de Sanity y email ya eran públicos por diseño (el sitio los muestra).
 14. **Pantalla `/dev` coming soon (2026-10-11):** ruta `(dev)/dev/page.tsx` con estética oscura, glow cyan/rojo, enlaces a GitHub/email y botón de vuelta al inicio. No cuenta como inicio de Fase 3.
 
-## 3. Reglas inquebrantables
+## 3. Reglas duras
 
-1. **Aislamiento de estilos:** nunca mezclar clases oscuras/neón en `(foto)` ni claras/minimalistas en `(dev)`. La landing `/` es la única página con ambas estéticas.
+1. **Aislamiento de estilos (base estricta, excepciones acotadas):** por defecto, nunca mezclar clases oscuras/neón en `(foto)` ni claras/minimalistas en `(dev)`. La landing `/` es el único lugar donde ambas estéticas conviven como diseño de página. Un componente aislado puede adoptar la estética de la otra faceta si representa contenido real de ella (p. ej., la tarjeta clara del proyecto fotográfico dentro de `/dev`), siempre que la excepción esté justificada por el contenido y no cambie la identidad del route group ni de su `layout.tsx`.
 2. **Imágenes:** todo recurso fotográfico pasa por `<Image />` de Next.js (lazy loading, WebP/AVIF) + `@sanity/image-url` para el build de URLs desde Sanity.
 3. **UI sin imágenes pre-editadas:** tarjetas de paquetes y filtros visuales (escala de grises, sepia, blur) construidos 100% con CSS/Tailwind.
 4. **Contenido dinámico:** galería y categorías se consumen desde Sanity (GROQ), no hardcodeados.

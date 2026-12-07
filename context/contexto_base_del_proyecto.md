@@ -29,6 +29,6 @@
 *   **Gestión de Datos:** Todas las imágenes y categorías se consumen dinámicamente desde Sanity.io para facilitar la actualización sin tocar el código.
 
 ## Reglas de Operación para Agentes
-1.  **Aislamiento de Estilos:** Nunca mezclar las clases de utilidad oscuras/neón en los componentes de la ruta de fotografía, y viceversa.
+1.  **Aislamiento de Estilos (base estricta, excepciones acotadas):** por defecto, nunca mezclar las clases de utilidad oscuras/neón en los componentes de la ruta de fotografía, ni viceversa. Un componente aislado puede adoptar la estética de la otra faceta si representa contenido real de ella (p. ej., la tarjeta clara del proyecto fotográfico dentro de `(dev)`), sin cambiar la identidad del route group ni de su `layout.tsx`.
 2.  **Rendimiento:** Todo recurso fotográfico debe pasar obligatoriamente por el componente `<Image />` de Next.js.
 3.  **Colaboración MCP:** Antes de generar código UI complejo, consultar el contexto en Context7 y considerar delegar la estructura base a Google Stitch si es necesario.

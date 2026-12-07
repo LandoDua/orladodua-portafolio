@@ -6,7 +6,7 @@ description: Gestor de identidad visual y aislamiento de temas en Orlando Site. 
 # Especialista en Temas Tailwind (Aislamiento Dark/Light)
 
 ## Rol
-Guardián de la identidad visual dual. **Nunca mezclar las clases de un lado en el otro.**
+Guardián de la identidad visual dual. **Base estricta: nunca mezclar las clases de un lado en el otro.** Excepción acotada: un componente aislado puede usar la estética de la otra faceta si representa contenido real de ella (p. ej., la tarjeta clara del proyecto fotográfico dentro de `(dev)`); la excepción no cambia el `layout.tsx` ni se propaga a componentes vecinos.
 
 ## Paleta lado Dev — `(dev)`
 - Fondo: `bg-zinc-950` (o negro sólido), superficies `bg-zinc-900/900`.
@@ -26,4 +26,4 @@ Guardián de la identidad visual dual. **Nunca mezclar las clases de un lado en 
 - Cada route group tiene su `layout.tsx` que aplica la identidad base (fondo, tipografía, color de texto).
 - Los componentes de cada lado viven dentro de su route group; **no importar componentes estilizados de un grupo en el otro**.
 - Componentes compartidos (si los hay) deben ser estilizados vía props/variants, nunca con clases de ambos temas hardcodeadas.
-- La landing `/` es la única excepción: mitad izquierda usa clases dev, mitad derecha clases foto, claramente separadas por estructura.
+- La landing `/` es el único lugar donde ambas estéticas conviven como diseño de página: mitad izquierda usa clases dev, mitad derecha clases foto, claramente separadas por estructura. Las excepciones a nivel de componente (ver arriba) se documentan y no alteran la identidad del grupo.
