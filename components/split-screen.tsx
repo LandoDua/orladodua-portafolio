@@ -108,13 +108,13 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
         >
           <Monitor
             aria-hidden
-            className="h-10 w-10 text-zinc-500 transition-colors duration-500 group-hover:text-cyan-400"
+            className="h-10 w-10 text-zinc-400 transition-colors duration-500 group-hover:text-cyan-400"
             strokeWidth={1.25}
           />
-          <h1 className="text-4xl font-medium tracking-tight text-white transition-all duration-500 group-hover:[text-shadow:0_0_28px_rgba(34,211,238,0.45)] sm:text-5xl md:text-6xl">
+          <h1 className="text-4xl font-medium tracking-tight text-white sm:text-5xl md:text-6xl">
             Developer
           </h1>
-          <p className="text-[11px] uppercase tracking-[0.35em] text-zinc-500">
+          <p className="text-[11px] uppercase tracking-[0.35em] text-zinc-400">
             Desarrollador Full-Stack
           </p>
           <span className="text-[11px] uppercase tracking-[0.35em] text-cyan-400 opacity-0 translate-y-1 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
@@ -146,7 +146,7 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
         >
           <Camera
             aria-hidden
-            className="h-10 w-10 text-stone-400 transition-colors duration-500 group-hover:text-stone-900"
+            className="h-10 w-10 text-stone-500 transition-colors duration-500 group-hover:text-stone-900"
             strokeWidth={1.25}
           />
           <h1 className="font-display text-4xl italic text-stone-900 sm:text-5xl md:text-6xl">

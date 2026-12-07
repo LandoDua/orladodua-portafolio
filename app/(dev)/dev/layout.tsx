@@ -24,19 +24,6 @@ export default async function DevLayout({
 
   return (
     <div className="relative flex min-h-dvh flex-col bg-zinc-950 text-white">
-      {/* Luces ambientales (misma paleta que el glow del panel dev de la
-          landing): cian abajo-izquierda, rojo arriba-derecha y halo suave
-          central. Fijo + pointer-events-none: acompaña todo el scroll sin
-          consumir interacción. */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 overflow-hidden"
-      >
-        <div className="absolute -left-32 top-1/4 h-[540px] w-[540px] rounded-full bg-cyan-500/[0.07] blur-[130px]" />
-        <div className="absolute -right-40 top-8 h-[480px] w-[480px] rounded-full bg-red-500/[0.06] blur-[130px]" />
-        <div className="absolute bottom-0 left-1/3 h-[420px] w-[640px] -translate-x-1/3 rounded-full bg-cyan-400/[0.05] blur-[140px]" />
-      </div>
-
       <header className="sticky top-0 z-50 border-b border-zinc-900/80 bg-zinc-950/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Link
@@ -52,7 +39,7 @@ export default async function DevLayout({
       <main className="relative flex-1">{children}</main>
 
       <footer className="relative border-t border-zinc-900">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-zinc-500 sm:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-zinc-400 sm:flex-row">
           <p>© {year} Orlando Duarte</p>
           <div className="flex items-center gap-6">
             <a

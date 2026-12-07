@@ -53,8 +53,8 @@ export function SectionNav() {
           aria-current={active === id ? "location" : undefined}
           className={
             active === id
-              ? "relative text-cyan-400 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-cyan-400 after:shadow-[0_0_8px_rgba(34,211,238,0.8)]"
-              : "relative text-zinc-500 transition-colors hover:text-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+              ? "relative text-cyan-400 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-cyan-400"
+              : "relative text-zinc-400 transition-colors hover:text-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
           }
         >
           {label}

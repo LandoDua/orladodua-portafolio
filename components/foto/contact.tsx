@@ -15,7 +15,7 @@ const SESSION_TYPES = [
 ];
 
 const inputClasses =
-  "w-full border-0 border-b border-stone-300 bg-transparent px-0 py-2.5 text-stone-900 transition-colors placeholder:text-stone-400 focus:border-stone-900 focus:outline-none";
+  "w-full border-0 border-b border-stone-300 bg-transparent px-0 py-2.5 text-stone-900 transition-colors placeholder:text-stone-500 focus:border-stone-900 focus:outline-none";
 
 /**
  * Punto de inyección para Formspree (Fase 4): sustituir el cuerpo de este
@@ -166,7 +166,7 @@ export function Contact() {
                   Enviar
                   <Send className="h-4 w-4" aria-hidden />
                 </button>
-                <p className="text-xs text-stone-400">
+                <p className="text-xs text-stone-500">
                   Se abrirá tu aplicación de correo con el mensaje listo.
                 </p>
               </div>

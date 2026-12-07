@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Build del Studio hosteado (npm run sanity:studio:deploy):
     "dist/**",
+    // Herramientas de agentes (skills/MCP): no forman parte del sitio.
+    ".opencode/**",
   ]),
 ]);
 

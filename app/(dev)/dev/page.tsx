@@ -12,15 +12,8 @@ export default async function DevPage() {
 
   return (
     <>
-      {/* Hero — entrada con CSS puro (visible sin JS).
-          El overlay se enmascara al llegar a la base: sin el fade, el
-          gradiente aún tiene alpha y overflow-hidden lo cortaba en seco →
-          línea horizontal entre hero y proyectos. */}
+      {/* Hero — entrada con CSS puro (visible sin JS). */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_55%_at_15%_85%,rgba(34,211,238,0.13),transparent_70%),radial-gradient(45%_45%_at_85%_10%,rgba(239,68,68,0.11),transparent_70%)] [-webkit-mask-image:linear-gradient(to_bottom,black_85%,transparent)] [mask-image:linear-gradient(to_bottom,black_85%,transparent)]"
-        />
         <div className="mx-auto max-w-6xl px-6 pb-16 pt-16 md:pb-24 md:pt-24">
           <div className="max-w-2xl">
             <div className="panel-in">
@@ -30,7 +23,7 @@ export default async function DevPage() {
               </span>
             </div>
 
-            <h1 className="panel-in panel-in-delay mt-7 text-5xl font-medium tracking-tight text-white [text-shadow:0_0_36px_rgba(34,211,238,0.4)] sm:text-6xl">
+            <h1 className="panel-in panel-in-delay mt-7 text-5xl font-medium tracking-tight text-white sm:text-6xl">
               Orlando Duarte
             </h1>
 
@@ -43,7 +36,7 @@ export default async function DevPage() {
             <div className="panel-in panel-in-delay mt-9 flex flex-wrap items-center gap-5">
               <a
                 href="#proyectos"
-                className="inline-flex items-center gap-2 border border-cyan-400/60 bg-zinc-900/60 px-7 py-3 text-sm text-cyan-400 transition-all duration-300 hover:border-cyan-400 hover:shadow-[0_0_18px_rgba(34,211,238,0.5)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+                className="inline-flex items-center gap-2 border border-cyan-400/60 bg-zinc-900/60 px-7 py-3 text-sm text-cyan-400 transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-400/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
               >
                 Ver proyectos
                 <ChevronDown aria-hidden className="h-4 w-4" />

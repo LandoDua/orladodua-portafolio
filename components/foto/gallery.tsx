@@ -354,7 +354,7 @@ function Lightbox({
                   />
                 ))}
               </div>
-              <p className="text-xs tracking-wide text-stone-500">
+              <p className="text-xs tracking-wide text-stone-300">
                 Cargando foto…
               </p>
             </div>
@@ -362,10 +362,10 @@ function Lightbox({
         </div>
         <figcaption className="mt-4 flex items-center gap-3 text-sm text-stone-50">
           <span>{categoryTitle}</span>
-          <span className="text-stone-500/80" aria-hidden>
+          <span className="text-stone-300" aria-hidden>
             ·
           </span>
-          <span className="text-xs text-stone-500/90">
+          <span className="text-xs text-stone-200">
             {index + 1} / {total}
           </span>
         </figcaption>

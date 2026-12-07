@@ -106,7 +106,7 @@ export function Packages() {
                   ))}
                 </ul>
                 <div className="mt-6 border-t border-stone-200 pt-5">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-stone-400">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-stone-500">
                     Ideal para
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
@@ -130,7 +130,7 @@ export function Packages() {
           ))}
         </div>
 
-        <p className="mt-8 text-xs text-stone-400">
+        <p className="mt-8 text-xs text-stone-500">
           Precios de referencia en pesos mexicanos; la cotización final depende
           de la sesión.
         </p>

@@ -12,13 +12,13 @@ export function GithubTerminal({ activity }: { activity: GithubActivity }) {
   const { stats, events } = activity;
 
   return (
-    <div className="overflow-hidden border border-zinc-800 bg-zinc-900/60 shadow-[0_0_36px_rgba(34,211,238,0.08)]">
+    <div className="overflow-hidden border border-zinc-800 bg-zinc-900/60 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]">
       {/* Chrome de ventana */}
       <div className="flex items-center gap-2 border-b border-zinc-800 bg-zinc-900/80 px-4 py-3">
         <span aria-hidden className="h-3 w-3 rounded-full bg-red-500/80" />
         <span aria-hidden className="h-3 w-3 rounded-full bg-cyan-400/70" />
         <span aria-hidden className="h-3 w-3 rounded-full bg-zinc-700" />
-        <span className="ml-2 font-mono text-xs text-zinc-500">
+        <span className="ml-2 font-mono text-xs text-zinc-400">
           landodua — gh api
         </span>
       </div>
@@ -29,14 +29,14 @@ export function GithubTerminal({ activity }: { activity: GithubActivity }) {
           <span className="text-zinc-300">gh api users/LandoDua</span>
         </p>
         {stats ? (
-          <p className="text-zinc-500">
+          <p className="text-zinc-400">
             → {stats.publicRepos} repos · {stats.followers} seguidores
             {stats.location ? ` · ${stats.location}` : ""}
           </p>
         ) : (
-          <p className="text-zinc-600">
+          <p className="text-zinc-400">
             → github.com/LandoDua
-            <span className="text-zinc-700"> (api no disponible ahora)</span>
+            <span className="text-zinc-400"> (api no disponible ahora)</span>
           </p>
         )}
 
@@ -46,16 +46,16 @@ export function GithubTerminal({ activity }: { activity: GithubActivity }) {
         </p>
         {events.length > 0 ? (
           events.map((event) => (
-            <p key={event.id} className="text-zinc-500">
-              <span className="text-zinc-600">{event.date}</span>{" "}
+            <p key={event.id} className="text-zinc-400">
+              <span className="text-zinc-400">{event.date}</span>{" "}
               <span className="text-red-400">{event.action}</span>
               {"  "}
               <span className="text-zinc-300">{event.repo}</span>
             </p>
           ))
         ) : (
-          <p className="text-zinc-600">
-            <span className="text-zinc-700">
+          <p className="text-zinc-400">
+            <span className="text-zinc-400">
               (sin actividad reciente en caché)
             </span>
           </p>

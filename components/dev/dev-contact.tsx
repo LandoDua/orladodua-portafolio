@@ -7,7 +7,7 @@ import { EMAIL, GITHUB_URL } from "@/lib/site";
 import { GithubIcon } from "./github-icon";
 
 const inputClasses =
-  "w-full border-0 border-b border-zinc-700 bg-transparent px-0 py-2.5 text-white transition-all placeholder:text-zinc-600 focus:border-cyan-400 focus:shadow-[0_1px_14px_rgba(34,211,238,0.35)] focus:outline-none";
+  "w-full border-0 border-b border-zinc-700 bg-transparent px-0 py-2.5 text-white transition-all placeholder:text-zinc-400 focus:border-cyan-400 focus:outline-none";
 
 /**
  * Punto de inyección para Formspree (Fase 4): sustituir el cuerpo de este
@@ -72,7 +72,7 @@ export function DevContact() {
               <div>
                 <label
                   htmlFor="nombre"
-                  className="block text-xs uppercase tracking-[0.2em] text-zinc-500"
+                  className="block text-xs uppercase tracking-[0.2em] text-zinc-400"
                 >
                   Nombre
                 </label>
@@ -90,7 +90,7 @@ export function DevContact() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-xs uppercase tracking-[0.2em] text-zinc-500"
+                  className="block text-xs uppercase tracking-[0.2em] text-zinc-400"
                 >
                   Email
                 </label>
@@ -108,7 +108,7 @@ export function DevContact() {
               <div>
                 <label
                   htmlFor="mensaje"
-                  className="block text-xs uppercase tracking-[0.2em] text-zinc-500"
+                  className="block text-xs uppercase tracking-[0.2em] text-zinc-400"
                 >
                   Mensaje
                 </label>
@@ -125,12 +125,12 @@ export function DevContact() {
               <div className="flex flex-wrap items-center gap-5">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 border border-cyan-400/60 bg-zinc-900/60 px-7 py-3 text-sm text-cyan-400 transition-all duration-300 hover:border-cyan-400 hover:shadow-[0_0_18px_rgba(34,211,238,0.5)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+                  className="inline-flex items-center gap-2 border border-cyan-400/60 bg-zinc-900/60 px-7 py-3 text-sm text-cyan-400 transition-all duration-300 hover:border-cyan-400 hover:bg-cyan-400/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
                 >
                   Enviar
                   <Send aria-hidden className="h-4 w-4" />
                 </button>
-                <p className="text-xs text-zinc-600">
+                <p className="text-xs text-zinc-400">
                   Se abrirá tu aplicación de correo con el mensaje listo.
                 </p>
               </div>

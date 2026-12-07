@@ -65,7 +65,7 @@ export function Hero({ photo }: HeroProps) {
         </div>
       </div>
 
-      <div className="panel-in panel-in-delay mt-16 flex justify-center text-stone-400">
+      <div className="panel-in panel-in-delay mt-16 flex justify-center text-stone-500">
         <a
           href="#galeria"
           aria-label="Ir a la galería"
