@@ -23,7 +23,9 @@ Marca el progreso en `PLAN.md` conforme avanzas. **No empieces la Fase 3 antes d
 
 ## 3. Reglas duras
 
-1. **Aislamiento de estilos:** jamás mezclar clases oscuras/neón en componentes de `(foto)` ni claras/minimalistas en `(dev)`. Cada route group tiene su `layout.tsx` con su identidad. La landing `/` es la única página con ambas estéticas (mitades separadas).
+1. **Aislamiento de estilos (base estricta, excepciones acotadas):** por defecto, jamás mezclar clases oscuras/neón en componentes de `(foto)` ni claras/minimalistas en `(dev)`. Cada route group tiene su `layout.tsx` con su identidad. La landing `/` es el único punto de convivencia deliberada de ambas estéticas (mitades separadas).
+   - **Excepción permitida:** un componente aislado puede adoptar la estética de la otra faceta cuando representa contenido real de ella —por ejemplo, la tarjeta clara del proyecto fotográfico dentro de `/dev`. La excepción debe estar justificada por el contenido y documentada en el código (comentario o prop de tema) o en `PLAN.md`.
+   - **Límite:** una excepción **nunca** cambia la identidad del route group ni de su `layout.tsx`, y no se propaga a componentes vecinos. La landing sigue siendo el único lugar donde ambas estéticas conviven como diseño de página.
 2. **Imágenes:** siempre `next/image` (`<Image />`), nunca `<img>`. URLs de Sanity vía `@sanity/image-url`. Dominio `cdn.sanity.io` en `next.config.ts` → `remotePatterns`.
 3. **UI 100% CSS:** tarjetas de paquetes y filtros visuales (grayscale, sepia, blur) construidos solo con clases Tailwind — **sin imágenes pre-diseñadas**.
 4. **Contenido dinámico:** galería y categorías se consumen desde Sanity (GROQ), no hardcodeados.
