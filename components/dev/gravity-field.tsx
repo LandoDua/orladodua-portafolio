@@ -20,6 +20,9 @@ type Point = {
 /** zinc-500, cyan-400, red-500 — los tres acentos del lado dev. */
 const COLORS = ["113, 113, 122", "34, 211, 238", "239, 68, 68"] as const;
 
+/** Los acentos se dibujan algo más vivos que la base zinc. */
+const COLOR_ALPHA = [1, 1.4, 1.45] as const;
+
 /** Fallback sin JS: una retícula estática muy tenue. */
 const FALLBACK_STYLE = {
   backgroundImage:
@@ -38,8 +41,21 @@ function mulberry32(seed: number) {
   };
 }
 
+type GravityFieldProps = {
+  /**
+   * `true` cubre el viewport (`/dev`); `false` se ancla al contenedor padre
+   * (`position: absolute`), como la mitad dev del split screen.
+   */
+  fixed?: boolean;
+  /**
+   * Atenúa el campo con el progreso del scroll. En una página de un solo
+   * viewport (`/`) no aplica.
+   */
+  fadeOnScroll?: boolean;
+};
+
 /**
- * Campo de puntos con gravedad para `/dev`.
+ * Campo de puntos con gravedad.
  *
  * - Tres capas de profundidad (tamaño, velocidad y opacidad distintos).
  * - El puntero actúa como pozo de gravedad: atrae y hace girar los puntos
@@ -48,8 +64,12 @@ function mulberry32(seed: number) {
  * - La intensidad baja con el progreso de la página: protagonista en el hero,
  *   textura en secciones y atenuada en contacto/footer.
  * - `prefers-reduced-motion` dibuja un campo estático.
+ * - Pausa cuando el canvas sale del viewport (rutas ocultas por `<Activity>`).
  */
-export function GravityField() {
+export function GravityField({
+  fixed = true,
+  fadeOnScroll = true,
+}: GravityFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -71,36 +91,30 @@ export function GravityField() {
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let left = 0;
+    let top = 0;
     let frame = 0;
     let last = performance.now();
     let lastScroll = window.scrollY;
     let wind = 0;
     let intensity = 1;
     let maxScroll = 1;
-    let running = true;
+    let running = false;
+    let onScreen = true;
     let firstFrame = true;
 
     const pointer = { x: 0, y: 0, active: false };
 
     /** Leer `scrollHeight` fuerza layout: se cachea y se refresca en scroll/resize. */
     const measureScroll = () => {
+      if (!fadeOnScroll) return;
       maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight,
       );
     };
 
-    const build = () => {
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      if (width === 0 || height === 0) return;
-
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+    const seed = () => {
       const scale = (width * height) / (1440 * 900);
       const count = Math.max(
         coarsePointer ? 110 : 160,
@@ -125,14 +139,49 @@ export function GravityField() {
       });
     };
 
+    /**
+     * Ajusta el buffer al tamaño real del canvas. Si ya había puntos, los
+     * reescala en lugar de regenerarlos: el split screen anima su anchura y
+     * regenerar en cada frame haría saltar el campo.
+     */
+    const measure = () => {
+      const box = canvas.getBoundingClientRect();
+      left = box.left;
+      top = box.top;
+
+      const nextWidth = box.width;
+      const nextHeight = box.height;
+      if (nextWidth === 0 || nextHeight === 0) return;
+      if (nextWidth === width && nextHeight === height) return;
+
+      const scaleX = width > 0 ? nextWidth / width : 1;
+      const scaleY = height > 0 ? nextHeight / height : 1;
+      width = nextWidth;
+      height = nextHeight;
+
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (points.length === 0) {
+        seed();
+        return;
+      }
+
+      for (const point of points) {
+        point.x *= scaleX;
+        point.y *= scaleY;
+      }
+    };
+
     const render = (now: number, staticOnly = false) => {
       const deltaTime = Math.min(0.05, (now - last) / 1000);
       last = now;
 
-      const progress = Math.min(
-        1,
-        Math.max(0, window.scrollY / maxScroll),
-      );
+      const progress = fadeOnScroll
+        ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
+        : 0;
       const targetIntensity = staticOnly ? 0.65 : 1 - progress * 0.75;
       intensity += (targetIntensity - intensity) * 0.08;
       wind *= 0.92;
@@ -182,7 +231,8 @@ export function GravityField() {
           offsetY +
           wind * point.depth +
           Math.cos(phase) * 1.5 * point.depth;
-        const alpha = point.alpha * intensity * (1 + boost);
+        const alpha =
+          point.alpha * COLOR_ALPHA[point.color] * intensity * (1 + boost);
 
         if (alpha <= 0.01) continue;
 
@@ -207,10 +257,32 @@ export function GravityField() {
       frame = requestAnimationFrame(loop);
     };
 
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
+
+    const start = () => {
+      if (running || reduceMotion || !onScreen || document.hidden) return;
+      running = true;
+      last = performance.now();
+      frame = requestAnimationFrame(loop);
+    };
+
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
+
+      const x = event.clientX - left;
+      const y = event.clientY - top;
+
+      // En un panel (mitad del split) solo reacciona dentro de su área.
+      if (x < 0 || y < 0 || x > width || y > height) {
+        pointer.active = false;
+        return;
+      }
+
+      pointer.x = x;
+      pointer.y = y;
       pointer.active = true;
     };
 
@@ -219,43 +291,55 @@ export function GravityField() {
     };
 
     const onScroll = () => {
-      const delta = window.scrollY - lastScroll;
-      lastScroll = window.scrollY;
-      wind = Math.max(-26, Math.min(26, wind + delta * 0.02));
-      measureScroll();
-    };
-
-    const onResize = () => {
-      build();
-      measureScroll();
-      if (reduceMotion) render(performance.now(), true);
+      if (fadeOnScroll) {
+        const delta = window.scrollY - lastScroll;
+        lastScroll = window.scrollY;
+        wind = Math.max(-26, Math.min(26, wind + delta * 0.02));
+        measureScroll();
+      }
     };
 
     const onVisibilityChange = () => {
       if (document.hidden) {
-        running = false;
-        cancelAnimationFrame(frame);
+        stop();
         return;
       }
 
-      if (!reduceMotion && !running) {
-        running = true;
-        last = performance.now();
-        frame = requestAnimationFrame(loop);
-      }
+      if (reduceMotion) render(performance.now(), true);
+      else start();
     };
 
-    build();
+    // Redimensionar el buffer durante la animación del split reinicia el
+    // canvas cada frame y da la sensación de que el campo se congela. Se
+    // espera a que el tamaño se estabilice; mientras tanto el CSS estira.
+    let resizeTimer = 0;
+    const resizeObserver = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        measure();
+        if (reduceMotion) render(performance.now(), true);
+      }, 140);
+    });
+
+    // Rutas preservadas por <Activity> o paneles fuera de pantalla: no gastar RAF.
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (!onScreen) stop();
+      else start();
+    });
+
+    measure();
     measureScroll();
+    resizeObserver.observe(canvas);
+    intersectionObserver.observe(canvas);
 
     if (reduceMotion) {
       intensity = 0.65;
       render(performance.now(), true);
     } else {
-      frame = requestAnimationFrame(loop);
+      start();
     }
 
-    window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("blur", onPointerLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -266,9 +350,10 @@ export function GravityField() {
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
-      running = false;
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", onResize);
+      stop();
+      window.clearTimeout(resizeTimer);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("blur", onPointerLeave);
       window.removeEventListener("scroll", onScroll);
@@ -278,12 +363,14 @@ export function GravityField() {
       );
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, []);
+  }, [fadeOnScroll]);
 
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className={`pointer-events-none ${
+        fixed ? "fixed" : "absolute"
+      } inset-0 z-0 overflow-hidden`}
     >
       <div
         className={`absolute inset-0 transition-opacity duration-700 ${
@@ -291,10 +378,7 @@ export function GravityField() {
         }`}
         style={FALLBACK_STYLE}
       />
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 h-full w-full"
-      />
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );
 }

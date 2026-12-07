@@ -11,16 +11,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Camera, Monitor } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { GravityField } from "@/components/dev/gravity-field";
 
 type Side = "dev" | "foto";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const NAV_DURATION = 0.55;
-
-const devGlow: CSSProperties = {
-  backgroundImage:
-    "radial-gradient(70% 55% at 50% 75%, rgba(34,211,238,0.18), transparent 70%), radial-gradient(45% 40% at 80% 15%, rgba(239,68,68,0.16), transparent 70%)",
-};
 
 const fotoCream: CSSProperties = {
   backgroundImage:
@@ -91,10 +87,14 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
         transition={panelTransition}
         className="group relative flex min-h-0 flex-1 basis-0 overflow-hidden border-b border-zinc-800/80 bg-zinc-950 md:border-b-0 md:border-r"
       >
+        {/* Fondo propio del lado dev: el campo de partículas sustituye al
+            degradado de neón. Se clipa a esta mitad y no captura eventos. */}
+        <GravityField fixed={false} fadeOnScroll={false} />
+        {/* Velo del color del panel: el campo sigue animándose debajo, pero
+            solo se descubre al expandir la mitad (hover o foco de teclado). */}
         <div
           aria-hidden
-          style={devGlow}
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+          className="pointer-events-none absolute inset-0 z-[1] bg-zinc-950 transition-opacity duration-700 ease-out group-hover:opacity-0 group-focus-within:opacity-0"
         />
         {/* El Link cubre toda la mitad: cualquier clic fuera del texto navega. */}
         <Link
@@ -121,6 +121,20 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
             Entrar
           </span>
         </Link>
+        {/* Nombre: copia blanca anclada a la costura. La mitad que cae fuera
+            de este panel la recorta su propio overflow-hidden, así el corte
+            sigue la costura solo (también durante la expansión). */}
+        <p
+          className="pointer-events-none absolute z-20 left-1/2 top-full -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-xl font-medium uppercase tracking-[0.18em] text-white sm:text-2xl md:left-full md:top-1/2 md:text-3xl md:tracking-[0.3em] lg:text-4xl xl:text-5xl"
+        >
+          <span
+            className={`inline-block panel-in panel-in-delay${
+              navigating ? " is-leaving" : ""
+            }`}
+          >
+            Orlando Duarte
+          </span>
+        </p>
       </motion.div>
 
       {/* ————— Lado Foto (derecha, claro) ————— */}
@@ -159,21 +173,21 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
             Entrar
           </span>
         </Link>
-      </motion.div>
-
-      {/* ————— Nombre negativo sobre la costura —————
-          Blanco con mix-blend-difference: sale blanco sobre el lado oscuro y
-          negro sobre el lado claro; al moverse la unión las letras se invierten.
-          Puro CSS: se ve sin JavaScript. pointer-events-none para no tapar clics. */}
-      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 mix-blend-difference">
+        {/* Misma copia en casi negro sobre el lado claro; se recorta igual
+            contra la costura de este panel. */}
         <p
-          className={`text-center text-xl font-medium uppercase tracking-[0.18em] text-white sm:text-2xl md:text-3xl md:tracking-[0.3em] lg:text-4xl xl:text-5xl panel-in panel-in-delay${
-            navigating ? " is-leaving" : ""
-          }`}
+          aria-hidden
+          className="pointer-events-none absolute z-20 left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-xl font-medium uppercase tracking-[0.18em] text-stone-900 sm:text-2xl md:left-0 md:top-1/2 md:text-3xl md:tracking-[0.3em] lg:text-4xl xl:text-5xl"
         >
-          Orlando Duarte
+          <span
+            className={`inline-block panel-in panel-in-delay${
+              navigating ? " is-leaving" : ""
+            }`}
+          >
+            Orlando Duarte
+          </span>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

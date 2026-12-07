@@ -85,13 +85,13 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 > **Estado: ✅ COMPLETADA y verificada (2026-10-07)** — suite de regresión 37/37 aserciones.
 
 - [x] 50/50 vertical en desktop, apilado en móvil, pantalla completa (`h-dvh` — mejor que `h-screen` en móvil)
-- [x] Hover: expansión (`flex-grow` 1 → 1.45) + revelado de paleta (glow rojo/cyan ↔ crema)
+- [x] Hover: expansión (`flex-grow` 1 → 1.45) + revelado de paleta (campo de partículas en dev ↔ crema en foto); el campo dev corre tapado por un velo `bg-zinc-950` que se desvanece al expandir
 - [x] Transición con Framer Motion hacia `/foto` y `/dev` (panel elegido se expande, contenido se desvanece, navegación a los 550 ms; con `useReducedMotion` la navegación es inmediata)
 - [x] Íconos Lucide: Cámara (der.) y Monitor (izq.)
 - [x] Tipografía base: **Geist** (sans) + **Instrument Serif** (display, lado foto) vía `next/font`; utility `font-display`
-- [x] Hint "Entrar" + glow se revelan también con teclado (`group-focus-within`), outline `focus-visible`
+- [x] Hint "Entrar" se revela también con teclado (`group-focus-within`), outline `focus-visible`
 - [x] Entrada animada (fade-in/slide-up) con **CSS puro** (`.panel-in` en `globals.css`), no Framer: el texto del SSR nunca lleva `opacity:0`, así es visible aunque el JS no llegue a hidratar
-- [x] Nombre negativo **"ORLANDO DUARTE"** centrado sobre la costura: capa `mix-blend-difference` (z-20, `pointer-events-none`), Geist mayúsculas espaciadas (`text-xl → xl:text-5xl`), entrada escalonada (`.panel-in-delay`) y `is-leaving` al navegar; contenido de paneles en diagonal solo en `md:` (dev `md:items-start md:pt-16`, foto `md:items-end md:pb-16`)
+- [x] Nombre **"ORLANDO DUARTE"** sobre la costura: **dos copias** (blanca en el panel dev, casi negra en el foto), cada una anclada al borde compartido con `left/top: 100%` + `translate(-50%,-50%)` y recortada por el `overflow-hidden` de su propio panel. Sigue la costura sola (hover, móvil, animación) sin JS ni `mix-blend-mode`; Geist mayúsculas espaciadas (`text-xl → xl:text-5xl`), `.panel-in-delay` e `is-leaving` al navegar; contenido de paneles en diagonal solo en `md:` (dev `md:items-start md:pt-16`, foto `md:items-end md:pb-16`)
 - [x] Metadata: título y descripción con **"Orlando Duarte"**
 - [x] Robustez LAN / **causa raíz del bug "solo se ven los dos cuadros"**:
   - El HMR bloqueado por `allowedDevOrigins` impedía que la **hidratación** completara → Framer Motion no arrancaba → el texto se quedaba en `opacity:0` del SSR. Con la entrada ya en CSS puro el contenido se ve aunque el JS falle, pero el arreglo real es incluir **todos** los orígenes locales: `localhost`, `127.0.0.1`, `[::1]` + IP de red actuales en `next.config.ts`
@@ -99,12 +99,12 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
   - `npm run build` con el dev server corriendo corrompe el estado: si algo raro pasa, `rm -rf .next` y reiniciar `next dev`
 - Verificación (suite automatizada Playwright + análisis de píxeles, **37/37 OK**):
   - `npm run lint` ✅ · `npm run build` ✅
-  - Desktop 1440×900: split 50/50 (costura 720.5), `h-dvh`, íconos Lucide, Geist/Instrument Serif, glow + hint ocultos en reposo, 0 errores de consola ✅
-  - Hover dev y foto: `flexGrow 1 → 1.45` + glow revelado en ambos lados ✅
+  - Desktop 1440×900: split 50/50 (costura 720.5), `h-dvh`, íconos Lucide, Geist/Instrument Serif, campo dev oculto en reposo (velo) y "Entrar" oculto, 0 errores de consola ✅
+  - Hover dev y foto: `flexGrow 1 → 1.45`; en dev se descubre el campo de partículas, en foto la crema ✅
   - Teclado: Tab → enlace enfocado, `group-focus-within` revela "Entrar", outline `focus-visible` ✅
   - Transición: panel elegido expande (→2.4), contenido se desvanece (`is-leaving`), push a ~550 ms; con `prefers-reduced-motion` navega sin animación ✅
   - Móvil 390×844: apilado sin huecos, altura = viewport, nombre centrado sobre la unión y sin solapes ✅
-  - Nombre negativo: `mix-blend-difference` activo en ambos navegadores; inversión por píxeles antes/después de hover (84% claro → 84% oscuro en la zona que cruza la costura); render **sin JS** idéntico ✅
+  - Nombre sobre la costura: dos copias recortadas por el `overflow-hidden` de cada panel; en desktop y móvil cada mitad aparece con el color correcto (verificado por píxeles) y el corte sigue la costura al expandir ✅
   - Hidratación + hover en `localhost`, `127.0.0.1` e IP LAN; Firefox sin errores ✅
   - `/foto` y `/dev` → 404 (esperado) ✅ — el recarga al 404 es fallback de Next por ruta inexistente y **desaparecerá en Fase 2** (navegación cliente vía RSC ya verificada: fetch `text/x-component`)
 - ⚠️ `/foto` y `/dev` devuelven **404** hasta las Fases 2 y 3.
@@ -175,6 +175,7 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] Metadata real: "Desarrollo — Orlando Duarte | Full-Stack"
 - [x] **Insignias con logos de tecnología:** 11 SVGs inline de simple-icons v15 (react, typescript, javascript, nextdotjs, vite, tailwindcss, framer, fastapi, sanity, vercel, pwa) + 3 Lucide de respaldo para stacks sin icono simple-icons (Tone.js → AudioWaveform, Zustand → Boxes, Recharts → TrendingUp)
 - [x] **Campo de gravedad (2026-12-07):** `components/dev/gravity-field.tsx`, canvas 2D sin dependencias, fijo detrás de todo `/dev`. Tres capas de puntos (tamaño/opacidad/velocidad), acentos cyan y rojo escasos, el puntero actúa como pozo de gravedad (~260px) y el scroll genera una corriente vertical suave. Intensidad protagonista en el hero y atenuada hasta ~25% al llegar a contacto/footer. `prefers-reduced-motion` dibuja un campo estático, sin JS queda una retícula CSS. Sustituye los glows decorativos retirados en `d4d22ec`.
+- [x] **Campo de gravedad en la landing (`/`) — 2026-12-07:** se monta dentro de la mitad dev (`fixed={false}`, `fadeOnScroll={false}`) y un velo `bg-zinc-950` lo cubre en reposo; se descubre al expandir (hover/foco). El `ResizeObserver` espera 140 ms a que la expansión se estabilice antes de reajustar el buffer: así el campo no parpadea ni parece congelarse durante la animación del split.
 - [x] **Tarjeta Portafolio Fotográfico con estética `/foto` (2026-10-22):** `Project.theme?: "photo"`; `ProjectCard` rama clara (`bg-stone-50`, borde stone, título Instrument Serif italic, sin cyan); `TechBadge` variante `mono` (círculo blanco + icono stone-900). Las otras 3 tarjetas intactas (variante `neon`).
 
 **Verificación Fase 3:**
