@@ -100,6 +100,7 @@ Ambos deben pasar sin errores. También verifica responsive en móvil (la landin
 
 - **`main` = producción.** Solo se hace push a `main` para lanzar una versión. Vercel despliega automáticamente en `https://orladodua-portafolio.vercel.app` con cada push a `main`.
 - **`develop` = rama de desarrollo.** Todo el trabajo futuro (Fase 3 Dev, Formspree, pulido) se hace aquí. Cada push genera un *deploy de preview* en Vercel.
+- **Sin ramas por feature (2026-12-08):** al desarrollar en solitario, no se crean `feat/*`, `experimento/*` ni `upgrade/*`; todo va directo en `develop`.
 - **Para lanzar:** merge de `develop` → `main` + push.
 - **Env vars en Vercel** (ya configuradas): `NEXT_PUBLIC_SANITY_PROJECT_ID=8670kl0n`, `NEXT_PUBLIC_SANITY_DATASET=production` (producción y preview). El `SANITY_API_WRITE_TOKEN` **nunca** se sube a Vercel (solo sirve para subir fotos desde local).
 - **CLI de Vercel:** usar `npx vercel` (no hay instalación global). El proyecto está linkeado vía `.vercel/` (gitignored).

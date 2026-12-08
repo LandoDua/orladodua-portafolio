@@ -35,6 +35,7 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 11. **Token de escritura Sanity = token del MCP.** El PAT que usa el MCP remoto (`opencode.json`, gitignored) se copia a `SANITY_API_WRITE_TOKEN` en `.env.local` (también gitignored). No se genera token adicional salvo que falle el permiso de escritura.
 12. **Git desde Fase 2:** repo inicializado en Fase 2 con `fotografias/` (393 MB de originales) en `.gitignore`; solo se versiona código y configuración.
 13. **Flujo de ramas y despliegue (2026-10-11):** `main` = producción, `develop` = desarrollo. Repo GitHub `LandoDua/orladodua-portafolio`, proyecto Vercel `orladodua-portafolio` (Hobby). Push a `main` → deploy automático a producción. Env vars de Sanity públicas ya configuradas en Vercel.
+13a. **Una sola rama de trabajo (2026-12-08):** al desarrollar en solitario, todo el trabajo va directo en `develop`; no se crean ramas por feature/experimento. Para publicar: merge de `develop` → `main` + push. Las ramas `experimento/*` y `upgrade/*` se eliminan.
 13b. **Apertura del repo (2026-10-22):** auditoría previa limpia (sin `.env*`, tokens, `opencode.json` ni `fotografias/` trackeados; historial sin secretos). `LICENSE` MIT añadido; repo pasado de **privado a público** vía `gh`. `projectId` de Sanity y email ya eran públicos por diseño (el sitio los muestra).
 14. **Pantalla `/dev` coming soon (2026-10-11):** ruta `(dev)/dev/page.tsx` con estética oscura, acentos cyan/rojo, enlaces a GitHub/email y botón de vuelta al inicio. No cuenta como inicio de Fase 3.
 
@@ -69,7 +70,7 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 
 ### Fase 0 — Scaffolding
 - [x] `create-next-app` en la raíz (TS, Tailwind, ESLint, App Router), sin tocar `context/` ni `fotografias/`
-  - Next.js **16.4.0**, React **19.3**, Tailwind **v4** (Turbopack), `cacheComponents` activo. Nombre del paquete: `orlando-site`.
+  - Next.js **16.5.1** (actualizado el 2026-12-08 desde 16.4.0 por el advisory `GHSA-2464-fhr4-w9xw`), React **19.3**, Tailwind **v4** (Turbopack), `cacheComponents` activo. Nombre del paquete: `orlando-site`.
 - [x] Dependencias: `framer-motion`, `lucide-react`, `@sanity/client`, `@sanity/image-url`, `sanity`
 - [x] `next.config.ts`: `remotePatterns` para `cdn.sanity.io`
 - [x] `.env.local` (gitignored) con `NEXT_PUBLIC_SANITY_PROJECT_ID`, dataset y token
@@ -78,7 +79,7 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 - [x] `.gitignore` de proyecto: incluye `opencode.json` (token MCP), `.env*`, `node_modules`, `.next`
 - Verificación: `npm run lint` ✅ · `npm run build` ✅
 
-> **Nota:** `npm audit` reporta 19 avisos (11 high) en dependencias transitivas de `sanity`/`eslint` (`braces`, `js-yaml`, `smol-toml`…). No se aplica `npm audit fix --force` porque rompería versiones pinneadas; revisar en Fase 4.
+> **Nota (actualizada 2026-12-08):** Next.js pasó a **16.5.1**, lo que elimina la vulnerabilidad crítica `GHSA-2464-fhr4-w9xw` (RCE en la Image Optimization API con SVG). `npm audit fix` redujo el resto a **22 avisos (10 high, 12 moderate)**, todos dentro del árbol de la CLI de `sanity` (`tar`, `js-yaml`, `smol-toml`, `ws`, `@module-federation/*`), que es tooling local (Studio + subida de fotos) y no se ejecuta en el runtime del sitio. `npm audit fix --force` sigue descartado porque rompería versiones pinneadas; revisar si Sanity publica una versión parcheada.
 
 ### Fase 1 — Landing Split Screen (`/`)
 
@@ -188,6 +189,7 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [ ] Responsive completo (landing apilada, grids, masonry)
 - [ ] `prefers-reduced-motion`
 - [ ] Metadatos SEO por ruta + favicon
+- [x] **Dependencias al día / seguridad** — **2026-12-08**: Next.js `16.5.1` (elimina el advisory crítico de la Image Optimization API) + `npm audit fix`; resto de avisos confinados al tooling de `sanity`.
 - [ ] Verificación: `npm run lint` + `npm run build`
 - [x] Conexión a Vercel (Hobby) + env vars — **2026-10-11**: proyecto Vercel linkeado, env vars configuradas, primer deploy de producción exitoso.
 - [x] **Repo público + LICENSE MIT** — **2026-10-22**: auditoría de secretos limpia (árbol + historial), LICENSE MIT, `gh repo edit --visibility public`. Enlace "Código" de la tarjeta del portafolio ya es funcional.
