@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { Reveal } from "./reveal";
+import { Reveal } from "@/components/reveal";
 import { EMAIL } from "@/lib/site";
 
 /** Precios y copy fijados por Orlando (2026-10-22). */

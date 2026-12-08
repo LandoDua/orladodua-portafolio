@@ -44,7 +44,7 @@ export function SectionNav() {
   return (
     <nav
       aria-label="Secciones"
-      className="flex items-center gap-5 text-sm sm:gap-7"
+      className="flex items-center gap-3 text-[13px] sm:gap-7 sm:text-sm"
     >
       {SECTIONS.map(({ id, label }) => (
         <a

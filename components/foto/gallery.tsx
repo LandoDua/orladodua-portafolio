@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { urlFor } from "@/lib/sanity.image";
+import { useReveal } from "@/components/reveal";
 import type { GalleryCategory, GalleryPhoto } from "@/lib/gallery";
 
 type Photo = Omit<GalleryPhoto, "sourceKey">;
@@ -148,7 +149,6 @@ export function Gallery({ photos, categories }: GalleryProps) {
               index={index}
               categoryTitle={categoryTitles.get(photo.category) ?? "Fotografía"}
               onOpen={() => setSelected(index)}
-              animate={!reduceMotion}
             />
           ))}
         </div>
@@ -187,31 +187,22 @@ interface PhotoItemProps {
   index: number;
   categoryTitle: string;
   onOpen: () => void;
-  animate: boolean;
 }
 
-function PhotoItem({
-  photo,
-  index,
-  categoryTitle,
-  onOpen,
-  animate,
-}: PhotoItemProps) {
+function PhotoItem({ photo, index, categoryTitle, onOpen }: PhotoItemProps) {
   const { width, height } = photo.image.asset.metadata.dimensions;
   const lqip = photo.image.asset.metadata.lqip;
   const displayHeight = Math.round((height / width) * THUMB_WIDTH);
+  // Mismo stagger de antes (máx. 150 ms), ahora con CSS y sin depender de JS.
+  const { ref, revealClass, revealStyle } = useReveal<HTMLElement>(
+    (index % 4) * 0.05,
+  );
 
   return (
-    <motion.figure
-      className="group relative mb-4 break-inside-avoid overflow-hidden bg-stone-100"
-      initial={animate ? { opacity: 0, y: 20 } : false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -5% 0px" }}
-      transition={{
-        duration: 0.5,
-        ease: [0.22, 1, 0.36, 1],
-        delay: (index % 4) * 0.05,
-      }}
+    <figure
+      ref={ref}
+      style={revealStyle}
+      className={`group relative mb-4 break-inside-avoid overflow-hidden bg-stone-100 ${revealClass}`}
     >
       <button
         type="button"
@@ -233,7 +224,7 @@ function PhotoItem({
       <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-stone-900/70 to-transparent p-3 text-xs text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
         {categoryTitle}
       </figcaption>
-    </motion.figure>
+    </figure>
   );
 }
 

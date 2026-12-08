@@ -1,20 +1,24 @@
+import { networkInterfaces, type NetworkInterfaceInfo } from "node:os";
 import type { NextConfig } from "next";
+
+/**
+ * IPs LAN de esta máquina. El DHCP las cambia y, si falta la actual, Next
+ * bloquea el HMR (websocket) cross-origin: la hidratación no completa y la
+ * landing se queda sin animaciones. Se detectan en cada arranque.
+ */
+function lanOrigins() {
+  return Object.values(networkInterfaces())
+    .flat()
+    .filter((iface): iface is NetworkInterfaceInfo => Boolean(iface))
+    .filter((iface) => iface.family === "IPv4" && !iface.internal)
+    .map((iface) => iface.address);
+}
 
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Permite abrir el dev server desde cualquier origen local: sin esto Next
-  // bloquea el HMR (websocket) cross-origin y la hidratación no llega a
-  // completarse (la landing se quedaría sin animaciones). La IP de red la
-  // asigna el DHCP: si cambia, añade la IP actual aquí.
-  allowedDevOrigins: [
-    "localhost",
-    "127.0.0.1",
-    "[::1]",
-    "192.168.1.112",
-    "192.168.1.121",
-  ],
+  allowedDevOrigins: ["localhost", "127.0.0.1", "[::1]", ...lanOrigins()],
   images: {
     remotePatterns: [
       {

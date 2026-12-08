@@ -28,10 +28,10 @@ export default async function FotoLayout({
       className="flex min-h-dvh flex-col bg-stone-50 text-stone-900"
     >
       <header className="sticky top-0 z-50 border-b border-stone-200 bg-stone-50/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6">
           <Link
             href="/"
-            className="font-display text-lg italic transition-colors hover:text-stone-600 sm:text-xl"
+            className="font-display text-base italic transition-colors hover:text-stone-600 sm:text-xl"
           >
             Orlando Duarte
           </Link>

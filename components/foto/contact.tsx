@@ -2,7 +2,7 @@
 
 import type { FormEvent } from "react";
 import { Mail, Send } from "lucide-react";
-import { Reveal } from "./reveal";
+import { Reveal } from "@/components/reveal";
 import { InstagramIcon } from "./instagram-icon";
 import { EMAIL, INSTAGRAM_URL } from "@/lib/site";
 

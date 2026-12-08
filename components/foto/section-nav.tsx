@@ -45,7 +45,7 @@ export function SectionNav() {
   return (
     <nav
       aria-label="Navegación"
-      className="flex items-center gap-4 text-sm sm:gap-6"
+      className="flex items-center gap-3 text-[13px] sm:gap-6 sm:text-sm"
     >
       {SECTIONS.map(({ id, label }) => (
         <a
@@ -66,7 +66,7 @@ export function SectionNav() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Instagram de Orlando Duarte"
-        className="ml-1 text-stone-600 transition-colors hover:text-stone-900 sm:ml-2"
+        className="ml-1 hidden text-stone-600 transition-colors hover:text-stone-900 sm:ml-2 sm:block"
       >
         <InstagramIcon className="h-4 w-4" />
       </a>

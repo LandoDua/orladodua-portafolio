@@ -29,12 +29,14 @@ export default async function DevLayout({
       <GravityField />
 
       <header className="sticky top-0 z-50 border-b border-zinc-900/80 bg-zinc-950/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6">
           <Link
             href="/"
-            className="text-sm uppercase tracking-[0.25em] text-zinc-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+            aria-label="Orlando Duarte — inicio"
+            className="text-xs uppercase tracking-[0.18em] text-zinc-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 sm:text-sm sm:tracking-[0.25em]"
           >
-            Orlando Duarte
+            <span className="sm:hidden">OD</span>
+            <span className="hidden sm:inline">Orlando Duarte</span>
           </Link>
           <SectionNav />
         </div>

@@ -195,6 +195,17 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Repo público + LICENSE MIT** — **2026-10-22**: auditoría de secretos limpia (árbol + historial), LICENSE MIT, `gh repo edit --visibility public`. Enlace "Código" de la tarjeta del portafolio ya es funcional.
 - [ ] Migración futura del contacto a Formspree
 
+### Post-lanzamiento — Bloque 1: robustez (2026-12-08)
+
+- [x] **Contenido visible sin JS.** `Reveal` (foto y dev) pasó a un único `components/reveal.tsx` *fail-open*: el HTML sale visible y solo se oculta lo que está por debajo del viewport una vez hidratado. La galería dejó de renderizar 158 componentes `motion` (mismo stagger vía CSS). HTML generado: **0 nodos con `opacity:0`** en `/`, `/foto`, `/dev` (antes: 165 y 9). Verificado con Chrome sin JS: `/foto` y `/dev` muestran el contenido completo.
+- [x] **404 propio en español.** `app/not-found.tsx` con split mínimo (foto claro / dev oscuro), overlay con `mix-blend-difference`, enlaces a `/foto`, `/dev` y `/`. Devuelve 404 real.
+- [x] **Reflow a 320 px.** Headers de `/foto` y `/dev` compactos en una fila (`px-4`, gaps y tipografía reducidos; marca “OD” en `/dev` y sin icono de Instagram en `/foto` bajo `sm`). Sin overflow horizontal a 320/360/390 px.
+- [x] **`allowedDevOrigins` dinámico.** `next.config.ts` detecta las IPv4 LAN en cada arranque (`node:os`): el cambio de IP del DHCP ya no rompe el HMR ni la hidratación.
+- [x] **`loading.tsx` descartado.** Con `loading.tsx` en `/foto` y `/dev`, Next mueve el contenido a un `<div hidden>` que solo revela un script: sin JS la página se queda en “Cargando…”. Contradice el objetivo del bloque, así que se retiró. Si se quiere feedback de navegación, usar `useLinkStatus` (no envuelve el contenido en Suspense).
+- [ ] `error.tsx` por ruta (fallback si Sanity falla) — sigue pendiente.
+
+> **Nota de auditoría:** el detector de Impeccable seguirá marcando `content-hidden-at-rest` en `/foto` porque la galería se revela al hacer scroll (los 158 items están bajo el pliegue). Es un falso positivo del heurístico: sin JS el contenido es visible y con JS aparece al desplazarse.
+
 ## 6. Skills de agentes instaladas
 
 | Skill | Fuente en `habilidades_de_agentes.md` |

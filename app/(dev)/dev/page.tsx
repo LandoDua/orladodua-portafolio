@@ -5,7 +5,7 @@ import { PROJECTS } from "@/lib/projects";
 import { DevContact } from "@/components/dev/dev-contact";
 import { GithubTerminal } from "@/components/dev/github-terminal";
 import { ProjectCard } from "@/components/dev/project-card";
-import { Reveal } from "@/components/dev/reveal";
+import { Reveal } from "@/components/reveal";
 
 export default async function DevPage() {
   const activity = await getGithubActivity();
