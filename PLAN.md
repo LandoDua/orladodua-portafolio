@@ -219,6 +219,17 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 
 > **Nota:** desde Chrome 128 `Tab` puede salir del diálogo a la UI del navegador (cambio de especificación). Verificado que el contenido de la página queda inerte: el botón de detrás no recibe foco y al volver el foco entra por el primer control del diálogo.
 
+### Post-lanzamiento — Bloque 3: SEO, metadatos y cabeceras (2026-12-08)
+
+- [x] **`metadataBase` + título con plantilla.** `SITE_URL`/`SITE_NAME`/`OG_BASE` viven en `lib/site.ts`. El título raíz usa `template: "%s · Orlando Duarte"`; `/foto` y `/dev` declaran títulos cortos ("Fotografía", "Desarrollo Full-Stack") y su `canonical` + `og:url` propios.
+- [x] **Tarjeta social 1200×630.** Composición split de la marca: mitad dev oscura (Developer, retícula de puntos, acento cian) y mitad foto clara con un retrato desenfocado como textura ("Fotógrafo" en Instrument Serif), con el nombre cruzando la costura (`mix-blend-difference`). Vive en `public/og.png` y se declara explícitamente (`OG_IMAGE`); Twitter la hereda con `summary_large_image`.
+- [x] **Favicon propio.** Monograma "OD" (Instrument Serif) crema sobre zinc-950, multi-resolución en `app/favicon.ico` (16/32/48) + `app/apple-icon.png` (180).
+- [x] **`robots.ts` y `sitemap.ts`.** Sitemap estático con `"use cache"` + `cacheLife("max")` (la ruta sale `○` en el build). `robots` permite todo salvo `/api/`.
+- [x] **Cabeceras de seguridad.** `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` y HSTS en `next.config.ts`; `poweredByHeader: false`. Sin CSP todavía (requiere nonces por los scripts inline de Next/Framer).
+- [x] **README + `.env.example`.**
+
+> **Trampa documentada:** `metadata.openGraph` **no se fusiona** entre segmentos: si `/foto` define `openGraph`, se pierde el `openGraph` del layout raíz. Por eso existe `OG_BASE` (con `images`) y cada ruta solo añade `url`. Si se usa la convención `opengraph-image.tsx/png`, la imagen del segmento raíz se pierde en cuanto una ruta hija declara `openGraph`; de ahí que la tarjeta sea un asset explícito en `public/`. Si cambia el dominio, actualiza `SITE_URL` en `lib/site.ts`.
+
 ## 6. Skills de agentes instaladas
 
 | Skill | Fuente en `habilidades_de_agentes.md` |

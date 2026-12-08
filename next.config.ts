@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Oculta la versión de Next en la respuesta (menos superficie para escaneos).
+  poweredByHeader: false,
   allowedDevOrigins: ["localhost", "127.0.0.1", "[::1]", ...lanOrigins()],
   images: {
     remotePatterns: [
@@ -35,6 +37,29 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // Cabeceras de seguridad para todo el sitio. No hay CSP todavía: Next y
+  // Framer inyectan scripts inline y una política estricta exigiría nonces
+  // (fuera del alcance de esta fase).
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+        ],
+      },
+    ];
   },
 };
 

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { EMAIL, GITHUB_URL } from "@/lib/site";
+import { EMAIL, GITHUB_URL, OG_BASE } from "@/lib/site";
 import { GithubIcon } from "@/components/dev/github-icon";
 import { GravityField } from "@/components/dev/gravity-field";
 import { SectionNav } from "@/components/dev/section-nav";
 
 export const metadata: Metadata = {
-  title: "Desarrollo — Orlando Duarte | Full-Stack",
+  title: "Desarrollo Full-Stack",
   description:
     "Portafolio de desarrollo de Orlando Duarte: Tone Breath, Skull King Scorer, Flora 26 y más. React, Next.js, TypeScript y Python. Proyectos con código abierto y demo en vivo.",
+  alternates: { canonical: "/dev" },
+  openGraph: { ...OG_BASE, url: "/dev" },
 };
 
 /** Año cacheado: `new Date()` en render es inestable para el prerender de Next. */

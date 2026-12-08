@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { EMAIL, INSTAGRAM_URL } from "@/lib/site";
+import { EMAIL, INSTAGRAM_URL, OG_BASE } from "@/lib/site";
 import { InstagramIcon } from "@/components/foto/instagram-icon";
 import { SectionNav } from "@/components/foto/section-nav";
 
 export const metadata: Metadata = {
-  title: "Fotografía — Orlando Duarte",
+  title: "Fotografía",
   description:
     "Portafolio fotográfico de Orlando Duarte: retratos de estudio y exterior, eventos, comida y productos. Sesiones en Canatlán y Durango. Ver galería, paquetes y contacto.",
+  alternates: { canonical: "/foto" },
+  openGraph: { ...OG_BASE, url: "/foto" },
 };
 
 /** Año cacheado: `new Date()` en render es inestable para el prerender de Next. */
