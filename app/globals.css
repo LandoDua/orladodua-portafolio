@@ -78,3 +78,10 @@ body {
     transform: none;
   }
 }
+
+/* Lightbox nativo (`<dialog>`): el velo oscuro va en ::backdrop y el propio
+   diálogo es transparente a pantalla completa. */
+.foto-lightbox::backdrop {
+  background-color: rgb(28 25 23 / 0.45);
+  backdrop-filter: blur(4px);
+}

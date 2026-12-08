@@ -206,6 +206,19 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 
 > **Nota de auditoría:** el detector de Impeccable seguirá marcando `content-hidden-at-rest` en `/foto` porque la galería se revela al hacer scroll (los 158 items están bajo el pliegue). Es un falso positivo del heurístico: sin JS el contenido es visible y con JS aparece al desplazarse.
 
+### Post-lanzamiento — Bloque 2: accesibilidad del lightbox (2026-12-08)
+
+- [x] **`<dialog>` nativo.** El lightbox es ahora un `<dialog>` abierto con `showModal()` (top layer, fondo inerte, Esc y restauración de foco del navegador). Se retiraron el `role="dialog"`/`aria-modal` manuales y el handler de Escape. Velo y desenfoque en `.foto-lightbox::backdrop` (`app/globals.css`). Cierre siempre vía `dialog.close()`; el desmontaje ocurre tras el evento `close`.
+- [x] **Restauración de foco explícita.** Además del comportamiento nativo, se guarda la miniatura que abrió el diálogo y se enfoca al cerrar (Safari no enfoca los `<button>` al hacer clic).
+- [x] **Contador anunciado.** Región `sr-only` con `role="status" aria-live="polite"` (“Foto 3 de 158: …”); el contador visible queda `aria-hidden`.
+- [x] **Filtros con `aria-pressed`.** Antes usaban `aria-current`; ahora reflejan el estado de selección único. El `aria-current` del scroll-spy del header se mantiene.
+- [x] **Captions en táctil.** La categoría de cada miniatura se muestra siempre en punteros gruesos (`pointer-coarse:`) y sigue apareciendo al hover en desktop.
+- [x] **Scroll lock sin salto.** Al abrir se compensa el ancho de la barra (`padding-right`) y se restaura al cerrar.
+- [x] **Controles sobre la foto.** En 320 px la imagen tapaba las flechas y el botón de cerrar (mismo orden de pintado): se añadió `z-10` a los tres controles.
+- [x] **`ArrowLeft`/`ArrowRight`** siguen navegando; Esc, clic en el fondo y botón cierran.
+
+> **Nota:** desde Chrome 128 `Tab` puede salir del diálogo a la UI del navegador (cambio de especificación). Verificado que el contenido de la página queda inerte: el botón de detrás no recibe foco y al volver el foco entra por el primer control del diálogo.
+
 ## 6. Skills de agentes instaladas
 
 | Skill | Fuente en `habilidades_de_agentes.md` |
