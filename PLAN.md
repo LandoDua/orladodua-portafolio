@@ -230,6 +230,17 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 
 > **Trampa documentada:** `metadata.openGraph` **no se fusiona** entre segmentos: si `/foto` define `openGraph`, se pierde el `openGraph` del layout raíz. Por eso existe `OG_BASE` (con `images`) y cada ruta solo añade `url`. Si se usa la convención `opengraph-image.tsx/png`, la imagen del segmento raíz se pierde en cuanto una ruta hija declara `openGraph`; de ahí que la tarjeta sea un asset explícito en `public/`. Si cambia el dominio, actualiza `SITE_URL` en `lib/site.ts`.
 
+### Post-lanzamiento — Bloque 4: pulido (2026-12-09)
+
+- [x] **IDs únicos en `TechBadge`.** `useId()` por instancia; antes `tech-tip-${tech}` se duplicaba entre tarjetas (23 tooltips, 14 IDs) y `aria-describedby` apuntaba a varios a la vez.
+- [x] **Filtros dinámicos.** `FILTER_ORDER` conserva el orden canónico; cualquier categoría nueva de Sanity se añade al final (llegan por `title asc`), así no se queda solo en "Todo".
+- [x] **Chevron del `<select>`** de contacto. `ChevronDown` absoluto + `pr-8`; antes era `appearance-none` sin icono y no parecía desplegable.
+- [x] **Nombre en la costura móvil.** A 390 y 320 px el corte estaba a 53/47 por dos desajustes de 1 px: el borde inferior del panel oscuro y el centro de la caja de línea frente al cap-height. Con `leading-none` + `top-[calc(100%+1px)]` en la copia blanca, el corte queda exacto al 50 % y ambas copias comparten geometría.
+- [x] **Kickers redundantes.** Se retiraron "Portafolio" (→ Galería) y los dos "Contacto" (→ Hablemos / ¿Construimos algo?). Se conservan "Fotógrafo", "Servicios", "Proyectos" y "GitHub".
+- [ ] **`DESIGN.md`** (siguiente paso).
+
+> **Medición del nombre:** verificado con Chrome headless a 2× en 390 y 320 px — el `capTop`/`capBot` de las mayúsculas queda partido al 50 % exacto; el desktop (costura vertical) no cambia.
+
 ## 6. Skills de agentes instaladas
 
 | Skill | Fuente en `habilidades_de_agentes.md` |

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { TechId } from "@/lib/projects";
 import { TECH_ICONS } from "./tech-icons";
 
@@ -33,6 +33,9 @@ export function TechBadge({
 }) {
   const [open, setOpen] = useState(false);
   const lastPointerType = useRef<string | null>(null);
+  // La misma tecnología se repite entre tarjetas: el ID debe ser único por
+  // instancia (antes se duplicaba y `aria-describedby` apuntaba a varios).
+  const tooltipId = useId();
   const { label, color, Icon } = TECH_ICONS[tech];
   const isMono = variant === "mono";
 
@@ -40,7 +43,7 @@ export function TechBadge({
     <button
       type="button"
       aria-label={label}
-      aria-describedby={`tech-tip-${tech}`}
+      aria-describedby={tooltipId}
       onPointerDown={(event) => {
         lastPointerType.current = event.pointerType;
       }}
@@ -97,7 +100,7 @@ export function TechBadge({
     >
       <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
       <span
-        id={`tech-tip-${tech}`}
+        id={tooltipId}
         role="tooltip"
         className={`pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] font-medium tracking-wide text-zinc-200 shadow-[0_4px_16px_rgba(0,0,0,0.5)] transition-all duration-200 ${
           open

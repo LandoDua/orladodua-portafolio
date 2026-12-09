@@ -15,7 +15,11 @@ const GALLERY_SIZES = "(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw";
 const THUMB_WIDTH = 800;
 const LIGHTBOX_WIDTH = 2000;
 
-/** Orden del menú de filtros definido en PLAN.md (Todo | Estudio | Exterior | Eventos | Comida). */
+/**
+ * Orden canónico del menú de filtros. Las categorías que no estén aquí
+ * (nuevas en Sanity) se añaden al final en el orden en que llegan
+ * (`title asc`), así nunca se quedan fuera de los filtros.
+ */
 const FILTER_ORDER = [
   "retratos-estudio",
   "retratos-exterior",
@@ -38,13 +42,20 @@ export function Gallery({ photos, categories }: GalleryProps) {
     [categories],
   );
 
-  const filters = useMemo(() => [
-    { slug: "todo", title: "Todo" },
-    ...FILTER_ORDER.filter((slug) => categoryTitles.has(slug)).map((slug) => ({
-      slug,
-      title: categoryTitles.get(slug)!,
-    })),
-  ], [categoryTitles]);
+  const filters = useMemo(() => {
+    const canonical = FILTER_ORDER.filter((slug) => categoryTitles.has(slug));
+    const extra = categories
+      .map((category) => category.slug)
+      .filter((slug) => !FILTER_ORDER.includes(slug));
+
+    return [
+      { slug: "todo", title: "Todo" },
+      ...[...canonical, ...extra].map((slug) => ({
+        slug,
+        title: categoryTitles.get(slug)!,
+      })),
+    ];
+  }, [categories, categoryTitles]);
 
   const visible = useMemo(
     () => (active === "todo" ? photos : photos.filter((p) => p.category === active)),
@@ -132,10 +143,7 @@ export function Gallery({ photos, categories }: GalleryProps) {
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-              Portafolio
-            </p>
-            <h2 className="mt-3 font-display text-4xl italic md:text-5xl">
+            <h2 className="font-display text-4xl italic md:text-5xl">
               Galería
             </h2>
           </div>

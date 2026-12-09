@@ -37,10 +37,7 @@ export function DevContact() {
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div className="grid gap-12 md:grid-cols-2 md:gap-20">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.3em] text-cyan-400">
-              Contacto
-            </p>
-            <h2 className="mt-3 text-3xl font-medium tracking-tight text-white md:text-4xl">
+            <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">
               ¿Construimos algo?
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-zinc-400">

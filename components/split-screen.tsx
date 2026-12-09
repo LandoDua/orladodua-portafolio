@@ -123,9 +123,12 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
         </Link>
         {/* Nombre: copia blanca anclada a la costura. La mitad que cae fuera
             de este panel la recorta su propio overflow-hidden, así el corte
-            sigue la costura solo (también durante la expansión). */}
+            sigue la costura solo (también durante la expansión).
+            `leading-none` hace que el centro del cap-height coincida con el
+            de la caja; el +1px compensa el borde inferior del panel, para que
+            ambas copias queden centradas en la misma línea visual. */}
         <p
-          className="pointer-events-none absolute z-20 left-1/2 top-full -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-xl font-medium uppercase tracking-[0.18em] text-white sm:text-2xl md:left-full md:top-1/2 md:text-3xl md:tracking-[0.3em] lg:text-4xl xl:text-5xl"
+          className="pointer-events-none absolute z-20 left-1/2 top-[calc(100%+1px)] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-xl font-medium uppercase leading-none tracking-[0.18em] text-white sm:text-2xl md:left-full md:top-1/2 md:text-3xl md:tracking-[0.3em] lg:text-4xl xl:text-5xl"
         >
           <span
             className={`inline-block panel-in panel-in-delay${
@@ -174,10 +177,11 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
           </span>
         </Link>
         {/* Misma copia en casi negro sobre el lado claro; se recorta igual
-            contra la costura de este panel. */}
+            contra la costura de este panel. Sin borde que compensar: con
+            `leading-none` la caja ya centra el cap-height en la costura. */}
         <p
           aria-hidden
-          className="pointer-events-none absolute z-20 left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-xl font-medium uppercase tracking-[0.18em] text-stone-900 sm:text-2xl md:left-0 md:top-1/2 md:text-3xl md:tracking-[0.3em] lg:text-4xl xl:text-5xl"
+          className="pointer-events-none absolute z-20 left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-xl font-medium uppercase leading-none tracking-[0.18em] text-stone-900 sm:text-2xl md:left-0 md:top-1/2 md:text-3xl md:tracking-[0.3em] lg:text-4xl xl:text-5xl"
         >
           <span
             className={`inline-block panel-in panel-in-delay${

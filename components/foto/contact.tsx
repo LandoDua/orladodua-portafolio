@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { Mail, Send } from "lucide-react";
+import { ChevronDown, Mail, Send } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { InstagramIcon } from "./instagram-icon";
 import { EMAIL, INSTAGRAM_URL } from "@/lib/site";
@@ -52,10 +52,7 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div className="grid gap-12 md:grid-cols-2 md:gap-20">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-              Contacto
-            </p>
-            <h2 className="mt-3 font-display text-4xl italic md:text-5xl">
+            <h2 className="font-display text-4xl italic md:text-5xl">
               Hablemos
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-stone-600">
@@ -127,18 +124,25 @@ export function Contact() {
                 >
                   Tipo de sesión
                 </label>
-                <select
-                  id="sesion"
-                  name="sesion"
-                  defaultValue={SESSION_TYPES[0]}
-                  className={`${inputClasses} appearance-none`}
-                >
-                  {SESSION_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    id="sesion"
+                    name="sesion"
+                    defaultValue={SESSION_TYPES[0]}
+                    className={`${inputClasses} appearance-none pr-8`}
+                  >
+                    {SESSION_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    aria-hidden
+                    className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500"
+                    strokeWidth={1.75}
+                  />
+                </div>
               </div>
 
               <div>
