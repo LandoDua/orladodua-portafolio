@@ -15,11 +15,11 @@ const PACKAGES = [
       "1 locación",
       "Entrega digital en 7 días",
     ],
-    recommendation: "Retratos individuales o un perfil profesional.",
+    recommendation: "Retratos individuales, de pareja o un perfil profesional.",
   },
   {
     name: "Profesional",
-    price: "$2,200",
+    price: "$1,900",
     unit: "MXN · sesión",
     featured: true,
     features: [
@@ -30,7 +30,7 @@ const PACKAGES = [
       "Uso personal y redes sociales",
     ],
     recommendation:
-      "Sesiones de pareja o familia, proyectos editoriales y de marca.",
+      "Sesiones de pareja o familia completa, proyectos editoriales y de marca.",
   },
   {
     name: "Eventos",

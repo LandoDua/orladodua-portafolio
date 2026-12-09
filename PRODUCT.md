@@ -49,7 +49,7 @@ Un mismo profesional con dos disciplinas verificables, presentadas como dos expe
 
 - **Fotografía**: 158 fotos reales + 1 retrato de presentación en Sanity, distribuidas en 4 categorías (Retratos Estudio 28, Retratos Exterior 62, Eventos 50, Comida y Productos 18).
 - **Desarrollo**: 4 proyectos reales verificados — Tone Breath, Skull King Scorer, Flora 26 y Portafolio Fotográfico — con repositorios, demos y stacks comprobados.
-- **Paquetes**: precios reales $800 / $2,200 / desde $2,800, con alcance y entregables definidos por el propietario.
+- **Paquetes**: precios reales $800 / $1,900 / desde $2,800, con alcance y entregables definidos por el propietario.
 - **Contacto real**: email `orlando.dua2@gmail.com`, Instagram `orlandodua.fotografo`, GitHub `LandoDua`.
 - **Ausencias que no deben fabricarse**: testimonios de clientes, reseñas, métricas de negocio y clientes corporativos.
 
