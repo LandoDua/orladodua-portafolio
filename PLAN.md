@@ -237,7 +237,7 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Chevron del `<select>`** de contacto. `ChevronDown` absoluto + `pr-8`; antes era `appearance-none` sin icono y no parecía desplegable.
 - [x] **Nombre en la costura móvil.** A 390 y 320 px el corte estaba a 53/47 por dos desajustes de 1 px: el borde inferior del panel oscuro y el centro de la caja de línea frente al cap-height. Con `leading-none` + `top-[calc(100%+1px)]` en la copia blanca, el corte queda exacto al 50 % y ambas copias comparten geometría.
 - [x] **Kickers redundantes.** Se retiraron "Portafolio" (→ Galería) y los dos "Contacto" (→ Hablemos / ¿Construimos algo?). Se conservan "Fotógrafo", "Servicios", "Proyectos" y "GitHub".
-- [ ] **`DESIGN.md`** (siguiente paso).
+- [x] **`DESIGN.md`.** Sistema visual documentado: concepto de la costura, tipografía (Geist / Geist Mono / Instrument Serif), paletas `stone` vs `zinc`, ritmo de layout, movimiento (incluido reduced motion y fail-open), superficies, imágenes y reglas de a11y. Incluye la tabla de "qué no hacer".
 
 > **Medición del nombre:** verificado con Chrome headless a 2× en 390 y 320 px — el `capTop`/`capBot` de las mayúsculas queda partido al 50 % exacto; el desktop (costura vertical) no cambia.
 
