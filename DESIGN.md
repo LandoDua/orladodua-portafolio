@@ -13,7 +13,9 @@ Un solo dominio con dos identidades opuestas unidas por una **costura**:
 
 La landing es el manifiesto: pantalla partida 50/50 y el nombre de Orlando
 cruzando la línea, blanco sobre lo oscuro y casi negro sobre lo claro.
-La costura no es decoración: es la tesis del sitio.
+El nombre no se mueve: la costura pasa por debajo al expandir un panel y las
+letras se invierten al cruzarla. La costura no es decoración: es la tesis del
+sitio.
 
 **Regla dura:** las dos estéticas no se mezclan. Cada route group tiene su
 `layout.tsx` con su paleta y su tipografía. La única convivencia es la landing
@@ -74,8 +76,10 @@ como fondo de bloques grandes.
 
 ### Landing
 
-Cada mitad hereda su paleta. El nombre lleva dos copias recortadas por panel:
-`text-white` (sobre `zinc-950`) y `text-stone-900` (sobre `stone-50`).
+Cada mitad hereda su paleta. El nombre es **una sola copia** centrada en el
+viewport con `mix-blend-difference`: blanca sobre `zinc-950` y casi negra
+sobre `stone-50`. Al expandirse un panel, la costura se mueve por debajo y las
+letras se invierten al cruzarla; el nombre no se desplaza.
 
 ## 4. Layout y espacio
 
@@ -160,7 +164,7 @@ Sobrio y con intención. Nada de animación decorativa.
 ## 10. Referencias
 
 - `app/globals.css` — tokens de fuente, `panel-in`, reveal y backdrop del lightbox.
-- `components/split-screen.tsx` — la costura y el nombre recortado.
+- `components/split-screen.tsx` — la costura y el nombre fijo con `mix-blend-difference`.
 - `components/foto/gallery.tsx` — masonry, filtros y lightbox.
 - `components/dev/gravity-field.tsx` — campo de partículas (DPR máx. 2, pausa fuera de viewport).
 - `lib/site.ts` — `SITE_URL`, `OG_IMAGE`, contacto.

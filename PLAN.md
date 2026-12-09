@@ -92,7 +92,7 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 - [x] Tipografía base: **Geist** (sans) + **Instrument Serif** (display, lado foto) vía `next/font`; utility `font-display`
 - [x] Hint "Entrar" se revela también con teclado (`group-focus-within`), outline `focus-visible`
 - [x] Entrada animada (fade-in/slide-up) con **CSS puro** (`.panel-in` en `globals.css`), no Framer: el texto del SSR nunca lleva `opacity:0`, así es visible aunque el JS no llegue a hidratar
-- [x] Nombre **"ORLANDO DUARTE"** sobre la costura: **dos copias** (blanca en el panel dev, casi negra en el foto), cada una anclada al borde compartido con `left/top: 100%` + `translate(-50%,-50%)` y recortada por el `overflow-hidden` de su propio panel. Sigue la costura sola (hover, móvil, animación) sin JS ni `mix-blend-mode`; Geist mayúsculas espaciadas (`text-xl → xl:text-5xl`), `.panel-in-delay` e `is-leaving` al navegar; contenido de paneles en diagonal solo en `md:` (dev `md:items-start md:pt-16`, foto `md:items-end md:pb-16`)
+- [x] Nombre **"ORLANDO DUARTE"** sobre la costura: **una sola copia** fija al centro del viewport con `mix-blend-difference` (blanca sobre el panel dev, casi negra sobre el foto). La costura se mueve por debajo al expandir un panel y las letras se invierten al cruzarla, sin desplazar el nombre; puro CSS, sin JS. Geist mayúsculas espaciadas (`text-xl → xl:text-5xl`), `.panel-in-delay` e `is-leaving` al navegar; contenido de paneles en diagonal solo en `md:` (dev `md:items-start md:pt-16`, foto `md:items-end md:pb-16`)
 - [x] Metadata: título y descripción con **"Orlando Duarte"**
 - [x] Robustez LAN / **causa raíz del bug "solo se ven los dos cuadros"**:
   - El HMR bloqueado por `allowedDevOrigins` impedía que la **hidratación** completara → Framer Motion no arrancaba → el texto se quedaba en `opacity:0` del SSR. Con la entrada ya en CSS puro el contenido se ve aunque el JS falle, pero el arreglo real es incluir **todos** los orígenes locales: `localhost`, `127.0.0.1`, `[::1]` + IP de red actuales en `next.config.ts`
@@ -235,11 +235,11 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **IDs únicos en `TechBadge`.** `useId()` por instancia; antes `tech-tip-${tech}` se duplicaba entre tarjetas (23 tooltips, 14 IDs) y `aria-describedby` apuntaba a varios a la vez.
 - [x] **Filtros dinámicos.** `FILTER_ORDER` conserva el orden canónico; cualquier categoría nueva de Sanity se añade al final (llegan por `title asc`), así no se queda solo en "Todo".
 - [x] **Chevron del `<select>`** de contacto. `ChevronDown` absoluto + `pr-8`; antes era `appearance-none` sin icono y no parecía desplegable.
-- [x] **Nombre en la costura móvil.** A 390 y 320 px el corte estaba a 53/47 por dos desajustes de 1 px: el borde inferior del panel oscuro y el centro de la caja de línea frente al cap-height. Con `leading-none` + `top-[calc(100%+1px)]` en la copia blanca, el corte queda exacto al 50 % y ambas copias comparten geometría.
+- [x] **Nombre en la costura.** Una sola copia fija al centro del viewport con `mix-blend-difference`: blanca sobre `zinc-950` y casi negra sobre `stone-50`. Al expandir un panel la costura se mueve por debajo y las letras se invierten al cruzarla; el nombre no se desplaza. En 2026-12-09 se corrigió la regresión de `c2788d4` (dos copias ancladas a la costura: el nombre se movía y nunca cambiaba de color). Al ser un solo elemento centrado, el corte móvil queda exacto al 50 % sin compensar bordes de 1 px.
 - [x] **Kickers redundantes.** Se retiraron "Portafolio" (→ Galería) y los dos "Contacto" (→ Hablemos / ¿Construimos algo?). Se conservan "Fotógrafo", "Servicios", "Proyectos" y "GitHub".
 - [x] **`DESIGN.md`.** Sistema visual documentado: concepto de la costura, tipografía (Geist / Geist Mono / Instrument Serif), paletas `stone` vs `zinc`, ritmo de layout, movimiento (incluido reduced motion y fail-open), superficies, imágenes y reglas de a11y. Incluye la tabla de "qué no hacer".
 
-> **Medición del nombre:** verificado con Chrome headless a 2× en 390 y 320 px — el `capTop`/`capBot` de las mayúsculas queda partido al 50 % exacto; el desktop (costura vertical) no cambia.
+> **Medición del nombre:** verificado con Chrome headless a 390 y 320 px — con la copia única centrada por flexbox, la costura parte el cap-height al 50 % exacto y el nombre queda fijo (x constante) con la costura moviéndose por debajo.
 
 ## 6. Skills de agentes instaladas
 
