@@ -282,6 +282,7 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Retrato con borde recto en la esquina:** ocupa 440×298 pegando al borde superior y derecho, sin fundido, como una copia sobre papel; el resto del lado claro queda en blanco cálido con el tinte crema de la landing.
 - [x] **Leyenda bajo el título, no encima:** «Retratos · Eventos · Producto» va debajo de «Fotógrafo» (igual que en la landing) para no reintroducir el patrón de kicker sobre titular.
 - [x] **`app/apple-icon.png` y `app/favicon.ico` se quedan:** ya son «OD» en Instrument Serif romana sobre negro, sin itálica; no necesitan regeneración.
+- [x] **Miniatura del proyecto «Portafolio Fotográfico» actualizada:** `public/projects/portafolio-foto.jpg` era una captura del hero anterior (itálica + kicker «Fotógrafo»). Se rehízo a 1440×900 desde la propia página en el preview, sin barra de scroll.
 
 ## 6. Skills de agentes instaladas
 
