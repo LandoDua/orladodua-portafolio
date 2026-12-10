@@ -275,6 +275,14 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **`overused-font=instrument sans` silenciado con la vía estrecha de la skill:** `impeccable hooks ignore-value overused-font "Instrument Sans" --shared --reason "User confirmed Instrument Sans is intentional: it pairs with Instrument Serif on /foto"`. Queda en `.impeccable/config.json` (`detector.ignoreValues`), revisable y versionado; la regla sigue activa para cualquier otra fuente.
 - [x] **Resultado del detector:** `/` 0 · `/dev` 0 · `/foto` 1 (`content-hidden-at-rest`, las leyendas de la galería).
 
+### Post-lanzamiento — Bloque 10: tarjeta social regenerada (2026-12-10)
+
+- [x] **`public/og.png` rehecha con el sistema tipográfico nuevo:** IBM Plex Sans en «Developer», Instrument Serif romana en «Fotógrafo», Instrument Sans en el nombre y Plex Mono en la URL. Fuera la itálica, Geist y la regla cian del diseño anterior.
+- [x] **Fuente reproducible en `scripts/og-card.html`:** render con Chrome headless (`--window-size=1200,630`, `--virtual-time-budget=12000`); el retrato es `scripts/og-portrait.png`, recorte en gris de `fotografias/retratos/Estudio/_DSC0816.jpg` a 880×596 (2×).
+- [x] **Retrato con borde recto en la esquina:** ocupa 440×298 pegando al borde superior y derecho, sin fundido, como una copia sobre papel; el resto del lado claro queda en blanco cálido con el tinte crema de la landing.
+- [x] **Leyenda bajo el título, no encima:** «Retratos · Eventos · Producto» va debajo de «Fotógrafo» (igual que en la landing) para no reintroducir el patrón de kicker sobre titular.
+- [x] **`app/apple-icon.png` y `app/favicon.ico` se quedan:** ya son «OD» en Instrument Serif romana sobre negro, sin itálica; no necesitan regeneración.
+
 ## 6. Skills de agentes instaladas
 
 | Skill | Fuente en `habilidades_de_agentes.md` |

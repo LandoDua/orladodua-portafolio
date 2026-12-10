@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Orlando Duarte — tarjeta social</title>
+    <!--
+      Fuente de public/og.png (1200×630). Regenerar con:
+
+        google-chrome --headless=new --no-sandbox --hide-scrollbars \
+          --force-device-scale-factor=1 --window-size=1200,630 \
+          --virtual-time-budget=12000 \
+          --screenshot=public/og.png \
+          "file://$PWD/scripts/og-card.html"
+
+      El retrato (scripts/og-portrait.png) es un recorte en gris de
+      fotografias/retratos/Estudio/_DSC0816.jpg a 880×596 (2× de 440×298).
+      Requiere red para las fuentes de Google Fonts.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@500&family=Instrument+Sans:wght@500&family=Instrument+Serif&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        font-family: "Instrument Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        /* Crema cálida del lado foto (mismo guiño que la landing) */
+        background:
+          radial-gradient(70% 65% at 18% 92%, rgba(231, 205, 170, 0.32), transparent 72%),
+          #faf9f7;
+        overflow: hidden;
+      }
+
+      /* —— Lado dev (zinc-950) —— */
+      .dev {
+        position: absolute;
+        inset: 0 600px 0 0;
+        background: #09090b;
+        overflow: hidden;
+      }
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.085) 1px,
+          transparent 1.1px
+        );
+        background-size: 16px 16px;
+      }
+      .dev-title {
+        position: absolute;
+        left: 72px;
+        top: 104px;
+        font-family: "IBM Plex Sans", sans-serif;
+        font-weight: 500;
+        font-size: 84px;
+        line-height: 1;
+        letter-spacing: -0.022em;
+        color: #ffffff;
+      }
+      .dev-role {
+        position: absolute;
+        left: 74px;
+        top: 226px;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: #a1a1aa;
+      }
+      .dev-url {
+        position: absolute;
+        left: 72px;
+        bottom: 44px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        line-height: 1;
+        letter-spacing: 0.16em;
+        color: #71717a;
+      }
+
+      /* —— Retrato: borde recto, sangre por arriba y por la derecha —— */
+      .portrait {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 440px;
+        height: 298px;
+        object-fit: cover;
+      }
+
+      /* —— Nombre sobre la costura (blanco y negro a la vez) —— */
+      .name {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 336px;
+        text-align: center;
+        font-weight: 500;
+        font-size: 40px;
+        line-height: 1;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #ffffff;
+        mix-blend-mode: difference;
+      }
+
+      /* —— Lado foto —— */
+      .photo-title {
+        position: absolute;
+        right: 72px;
+        top: 470px;
+        font-family: "Instrument Serif", serif;
+        font-weight: 400;
+        font-size: 64px;
+        line-height: 1;
+        color: #1c1917;
+      }
+      .caption {
+        position: absolute;
+        right: 72px;
+        top: 552px;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #78716c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="dev">
+        <div class="dots"></div>
+        <div class="dev-title">Developer</div>
+        <div class="dev-role">Desarrollador Full-Stack</div>
+        <div class="dev-url">orladodua-portafolio.vercel.app</div>
+      </div>
+
+      <img class="portrait" src="og-portrait.png" alt="" />
+
+      <div class="name">Orlando Duarte</div>
+
+      <div class="photo-title">Fotógrafo</div>
+      <div class="caption">Retratos · Eventos · Producto</div>
+    </div>
+  </body>
+</html>

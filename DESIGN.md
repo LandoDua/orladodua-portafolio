@@ -59,8 +59,8 @@ La serif romana es la voz de fotografía; nunca se usa en `/dev`. Se usa la
 romana, no la itálica: la itálica serif de display se ha vuelto un patrón de
 plantilla (el detector de Impeccable la marca como `italic-serif-display`); la
 romana conserva el aire editorial y da más autoridad. La itálica ya no se
-carga en el sitio; solo sobrevive en los assets estáticos (`og.png` y favicon)
-hasta que se regeneren.
+carga en el sitio ni en los assets estáticos: la tarjeta social y el favicon
+usan la romana.
 
 **Instrument Sans** es la pareja sans de la serif (misma familia tipográfica,
 sin serif). El detector la marca como `overused-font` (es una sans de Google
@@ -163,6 +163,8 @@ Sobrio y con intención. Nada de animación decorativa.
 - LQIP de Sanity como placeholder cuando exista; `priority` solo en el héroe.
 - Aspect ratios estables (`aspect-[3/4]`, `aspect-video`) para evitar saltos.
 - La tarjeta social vive en `public/og.png` (1200×630), composición split.
+  Se genera desde `scripts/og-card.html` con Chrome headless (comando en el
+  comentario del propio HTML); el retrato es `scripts/og-portrait.png`.
 
 ## 8. Accesibilidad
 
