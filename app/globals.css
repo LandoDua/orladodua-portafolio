@@ -4,11 +4,12 @@
   --background: #ffffff;
   --foreground: #0c0a09;
 
-  /* Voz por defecto: Geist (lado foto y landing). `.theme-dev` la sustituye
-     por IBM Plex. Las utilidades `font-sans`/`font-mono` pasan por estas
-     variables para que el cambio funcione por ámbito y no solo por herencia. */
-  --font-ui: var(--font-geist-sans);
-  --font-code: var(--font-geist-mono);
+  /* Voz por defecto: Instrument Sans (lado foto y nombre en la landing).
+     `.theme-dev` la sustituye por IBM Plex. Las utilidades
+     `font-sans`/`font-mono` pasan por estas variables para que el cambio
+     funcione por ámbito y no solo por herencia. */
+  --font-ui: var(--font-instrument-sans);
+  --font-code: var(--font-plex-mono);
 }
 
 @theme inline {
@@ -26,7 +27,7 @@ body {
 
 /* Voz tipográfica del lado dev: IBM Plex Sans/Mono. Se aplica al route group
    (dev), a la mitad dev de la landing y al 404. La landing mantiene el nombre
-   en Geist como elemento neutro sobre la costura. */
+   en Instrument Sans como elemento neutro sobre la costura. */
 .theme-dev {
   --font-ui: var(--font-plex-sans);
   --font-code: var(--font-plex-mono);

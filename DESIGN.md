@@ -7,8 +7,8 @@ valor cambia, actualízalo aquí. La fuente de verdad del producto es `PLAN.md`.
 
 Un solo dominio con dos identidades opuestas unidas por una **costura**:
 
-- **`/foto`** — claro, cálido, editorial. Papel (`stone-50`), serif romana,
-  espacio en blanco.
+- **`/foto`** — claro, cálido, editorial. Papel (`stone-50`), serif romana e
+  Instrument Sans, espacio en blanco.
 - **`/dev`** — oscuro, técnico, preciso. Noche (`zinc-950`), IBM Plex Sans y
   Plex Mono, acento cian.
 
@@ -30,17 +30,17 @@ Cuatro familias, cargadas con `next/font/google` en `app/layout.tsx`:
 
 | Rol | Familia | Token / clase | Uso |
 |---|---|---|---|
-| Texto e interfaz (foto) | **Geist** | `--font-geist-sans` · `font-sans` por defecto | párrafos de `/foto`, nombre sobre la costura |
+| Texto e interfaz (foto) | **Instrument Sans** | `--font-instrument-sans` · `font-sans` por defecto | párrafos de `/foto`, nombre sobre la costura |
 | Texto e interfaz (dev) | **IBM Plex Sans** | `--font-plex-sans` · `font-sans` dentro de `.theme-dev` | todo `/dev`, mitad dev de la landing, 404 |
 | Datos y código | **IBM Plex Mono** | `--font-plex-mono` · `font-mono` dentro de `.theme-dev` | terminal, detalles técnicos |
 | Editorial | **Instrument Serif** | `--font-instrument` · `font-display` | titulares de `/foto`, «Fotógrafo» y la tarjeta clara |
 
 El cambio de voz por ámbito no se hace redefiniendo `--font-sans` a secas:
-`@theme inline` compila el valor de Geist dentro de las utilidades. Por eso
-`globals.css` define `--font-ui`/`--font-code` en `:root` (Geist) y `.theme-dev`
-los sustituye por Plex; `font-sans`/`font-mono` apuntan a esas variables y
-respetan el ámbito. Así la landing puede tener una mitad Geist y otra Plex sin
-que ninguna utilidad se escape.
+`@theme inline` compila el valor de Instrument Sans dentro de las utilidades.
+Por eso `globals.css` define `--font-ui`/`--font-code` en `:root` (Instrument
+Sans / Plex Mono) y `.theme-dev` los sustituye por Plex; `font-sans`/`font-mono`
+apuntan a esas variables y respetan el ámbito. Así la landing puede tener una
+mitad Instrument Sans y otra Plex sin que ninguna utilidad se escape.
 
 Escala por rol (no hay tokens numéricos; se usan utilidades):
 
@@ -61,6 +61,12 @@ plantilla (el detector de Impeccable la marca como `italic-serif-display`); la
 romana conserva el aire editorial y da más autoridad. La itálica ya no se
 carga en el sitio; solo sobrevive en los assets estáticos (`og.png` y favicon)
 hasta que se regeneren.
+
+**Instrument Sans** es la pareja sans de la serif (misma familia tipográfica,
+sin serif). El detector sigue marcando `overused-font` porque también es una
+sans de Google muy extendida; se acepta como decisión editorial: lo que
+distingue a `/foto` es la pareja con la serif y el ritmo del layout, no la
+exclusividad del tipo. Geist queda fuera del sitio.
 
 ## 3. Color
 

@@ -263,6 +263,13 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Regla en `DESIGN.md`:** sin kickers; las mayúsculas espaciadas quedan para etiquetas de formulario, badges y metadatos.
 - [x] **`/dev` baja a 0 anti-patrones** en el detector; `/foto` queda con los dos avisos reales (`overused-font` y las leyendas de la galería).
 
+### Post-lanzamiento — Bloque 8: Instrument Sans en `/foto` (2026-12-10)
+
+- [x] **Geist sale del sitio.** El cuerpo de `/foto` y el nombre sobre la costura pasan a **Instrument Sans**, pareja sans de Instrument Serif (misma familia tipográfica). Se retiran Geist y Geist Mono de `next/font`: quedan cuatro familias (Instrument Sans/Serif, Plex Sans/Mono).
+- [x] **El detector no se calla:** `overused-font` sigue disparando, ahora sobre Instrument Sans («96 % del texto»). La regla cubre las sans de Google más extendidas, no solo las seis que nombra el mensaje. Se acepta como decisión editorial y queda documentado en `DESIGN.md`.
+- [x] **Verificado a 390/768/1440.** El H1 sigue en 3 líneas en móvil/tablet y 2 desde 1024 px; la prosa no gana líneas huérfanas.
+- [ ] **Único aviso real restante en `/foto`:** `content-hidden-at-rest` por las leyendas de categoría de la galería (aparecen al hover y siempre en táctil).
+
 ## 6. Skills de agentes instaladas
 
 | Skill | Fuente en `habilidades_de_agentes.md` |
