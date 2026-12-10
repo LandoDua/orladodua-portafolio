@@ -164,7 +164,11 @@ Sobrio y con intención. Nada de animación decorativa.
 - Aspect ratios estables (`aspect-[3/4]`, `aspect-video`) para evitar saltos.
 - La tarjeta social vive en `public/og.png` (1200×630), composición split.
   Se genera desde `scripts/og-card.html` con Chrome headless (comando en el
-  comentario del propio HTML); el retrato es `scripts/og-portrait.png`.
+  comentario del propio HTML); el retrato es `scripts/og-portrait.png`, con
+  alfa fundido hacia la izquierda y abajo y `mix-blend-mode: multiply` para
+  que los blancos de la foto coincidan con el papel (sin halo ni borde).
+- Al cambiar la tarjeta, sube el `?v=` de `OG_IMAGE` en `lib/site.ts`:
+  WhatsApp, X y Facebook cachean por URL y seguirían mostrando la anterior.
 
 ## 8. Accesibilidad
 
