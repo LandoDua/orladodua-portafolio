@@ -18,12 +18,10 @@ export function Hero({ photo }: HeroProps) {
           <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
             Fotógrafo
           </p>
-          <h1 className="mt-5 font-display text-5xl leading-[1.05] italic md:text-6xl">
-            Fotografía con intención,
-            <br />
-            hecha para recordarse.
+          <h1 className="mt-5 font-display text-balance text-5xl leading-[1.05] xl:text-6xl">
+            Fotografía con intención, hecha para recordarse.
           </h1>
-          <p className="mt-6 max-w-xl leading-relaxed text-stone-600">
+          <p className="mt-6 max-w-xl text-pretty leading-relaxed text-stone-600">
             Retratos, eventos y comida. Trabajo con luz natural y composición
             limpia para que cada imagen se sienta tan real como el momento que
             la vivió.

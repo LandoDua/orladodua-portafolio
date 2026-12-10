@@ -19,7 +19,7 @@ export default function NotFound() {
           strokeWidth={1.25}
           className="h-6 w-6 text-stone-500 transition-colors group-hover:text-stone-900 md:h-8 md:w-8"
         />
-        <span className="font-display text-2xl italic sm:text-3xl md:text-4xl">
+        <span className="font-display text-2xl sm:text-3xl md:text-4xl">
           Fotografía
         </span>
       </Link>

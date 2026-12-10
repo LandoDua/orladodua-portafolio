@@ -58,7 +58,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3
           className={
             isPhoto
-              ? "font-display text-2xl italic text-stone-900"
+              ? "font-display text-2xl text-stone-900"
               : "text-lg font-medium tracking-tight text-white"
           }
         >

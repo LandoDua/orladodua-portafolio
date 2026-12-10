@@ -89,7 +89,7 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 - [x] Hover: expansión (`flex-grow` 1 → 1.45) + revelado de paleta (campo de partículas en dev ↔ crema en foto); el campo dev corre tapado por un velo `bg-zinc-950` que se desvanece al expandir
 - [x] Transición con Framer Motion hacia `/foto` y `/dev` (panel elegido se expande, contenido se desvanece, navegación a los 550 ms; con `useReducedMotion` la navegación es inmediata)
 - [x] Íconos Lucide: Cámara (der.) y Monitor (izq.)
-- [x] Tipografía base: **Geist** (sans) + **Instrument Serif** (display, lado foto) vía `next/font`; utility `font-display`
+- [x] Tipografía base: **Geist** (sans) + **Instrument Serif romana** (display, lado foto) vía `next/font`; utility `font-display`
 - [x] Hint "Entrar" se revela también con teclado (`group-focus-within`), outline `focus-visible`
 - [x] Entrada animada (fade-in/slide-up) con **CSS puro** (`.panel-in` en `globals.css`), no Framer: el texto del SSR nunca lleva `opacity:0`, así es visible aunque el JS no llegue a hidratar
 - [x] Nombre **"ORLANDO DUARTE"** sobre la costura: **una sola copia** fija al centro del viewport con `mix-blend-difference` (blanca sobre el panel dev, casi negra sobre el foto). La costura se mueve por debajo al expandir un panel y las letras se invierten al cruzarla, sin desplazar el nombre; puro CSS, sin JS. Geist mayúsculas espaciadas (`text-xl → xl:text-5xl`), `.panel-in-delay` e `is-leaving` al navegar; contenido de paneles en diagonal solo en `md:` (dev `md:items-start md:pt-16`, foto `md:items-end md:pb-16`)
@@ -177,7 +177,7 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Insignias con logos de tecnología:** 11 SVGs inline de simple-icons v15 (react, typescript, javascript, nextdotjs, vite, tailwindcss, framer, fastapi, sanity, vercel, pwa) + 3 Lucide de respaldo para stacks sin icono simple-icons (Tone.js → AudioWaveform, Zustand → Boxes, Recharts → TrendingUp)
 - [x] **Campo de gravedad (2026-12-07):** `components/dev/gravity-field.tsx`, canvas 2D sin dependencias, fijo detrás de todo `/dev`. Tres capas de puntos (tamaño/opacidad/velocidad), acentos cyan y rojo escasos, el puntero actúa como pozo de gravedad (~260px) y el scroll genera una corriente vertical suave. Intensidad protagonista en el hero y atenuada hasta ~25% al llegar a contacto/footer. `prefers-reduced-motion` dibuja un campo estático, sin JS queda una retícula CSS. Sustituye los glows decorativos retirados en `d4d22ec`.
 - [x] **Campo de gravedad en la landing (`/`) — 2026-12-07:** se monta dentro de la mitad dev (`fixed={false}`, `fadeOnScroll={false}`) y un velo `bg-zinc-950` lo cubre en reposo; se descubre al expandir (hover/foco). El `ResizeObserver` espera 140 ms a que la expansión se estabilice antes de reajustar el buffer: así el campo no parpadea ni parece congelarse durante la animación del split.
-- [x] **Tarjeta Portafolio Fotográfico con estética `/foto` (2026-10-22):** `Project.theme?: "photo"`; `ProjectCard` rama clara (`bg-stone-50`, borde stone, título Instrument Serif italic, sin cyan); `TechBadge` variante `mono` (círculo blanco + icono stone-900). Las otras 3 tarjetas intactas (variante `neon`).
+- [x] **Tarjeta Portafolio Fotográfico con estética `/foto` (2026-10-22):** `Project.theme?: "photo"`; `ProjectCard` rama clara (`bg-stone-50`, borde stone, título Instrument Serif romana, sin cyan); `TechBadge` variante `mono` (círculo blanco + icono stone-900). Las otras 3 tarjetas intactas (variante `neon`).
 
 **Verificación Fase 3:**
 - `npx tsc --noEmit` ✅ · `npm run lint` ✅ · `npm run build` ✅ (`/dev` estática, revalidate 15m, expire 1d)
@@ -240,6 +240,14 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **`DESIGN.md`.** Sistema visual documentado: concepto de la costura, tipografía (Geist / Geist Mono / Instrument Serif), paletas `stone` vs `zinc`, ritmo de layout, movimiento (incluido reduced motion y fail-open), superficies, imágenes y reglas de a11y. Incluye la tabla de "qué no hacer".
 
 > **Medición del nombre:** verificado con Chrome headless a 390 y 320 px — con la copia única centrada por flexbox, la costura parte el cap-height al 50 % exacto y el nombre queda fijo (x constante) con la costura moviéndose por debajo.
+
+### Post-lanzamiento — Bloque 5: tipografía /foto en romana (2026-12-10)
+
+- [x] **Instrument Serif pasa a romana en todo `/foto` y en la landing.** El detector de Impeccable marcaba `italic-serif-display`; la itálica serif de display se ha vuelto un patrón de webs generadas. La romana conserva la familia y el registro editorial, pero con más autoridad y menos look de plantilla. Se retiró el estilo `italic` de `next/font` (ya no se carga).
+- [x] **Hero sin `<br>` forzado.** `text-balance` + `text-5xl xl:text-6xl`: 3 líneas en móvil/tablet y 2 líneas desde 1024 px (60 px a partir de `xl`), sin la línea huérfana "intención,". Verificado a 320/390/768/1024/1440.
+- [x] **Wordmark, H2, nombres de paquete y 404** también en romana, para que el sistema sea coherente. La tarjeta clara del proyecto fotográfico en `/dev` sigue la misma regla.
+- [ ] **`og.png` y favicon** siguen compuestos con la itálica: regenerarlos si se quiere consistencia total en el branding compartido.
+- [ ] **Geist sigue marcada como `overused-font`.** Revisar más adelante; el candidato natural es cambiar el lado `/dev` (IBM Plex, Instrument Sans…), no la serif.
 
 ## 6. Skills de agentes instaladas
 

@@ -149,7 +149,7 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
             className="h-10 w-10 text-stone-500 transition-colors duration-500 group-hover:text-stone-900"
             strokeWidth={1.25}
           />
-          <h1 className="font-display text-4xl italic text-stone-900 sm:text-5xl md:text-6xl">
+          <h1 className="font-display text-4xl text-stone-900 sm:text-5xl md:text-6xl">
             Fotógrafo
           </h1>
           <p className="text-[11px] uppercase tracking-[0.35em] text-stone-500">

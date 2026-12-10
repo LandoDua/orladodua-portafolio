@@ -7,7 +7,7 @@ valor cambia, actualízalo aquí. La fuente de verdad del producto es `PLAN.md`.
 
 Un solo dominio con dos identidades opuestas unidas por una **costura**:
 
-- **`/foto`** — claro, cálido, editorial. Papel (`stone-50`), serif itálica,
+- **`/foto`** — claro, cálido, editorial. Papel (`stone-50`), serif romana,
   espacio en blanco.
 - **`/dev`** — oscuro, técnico, preciso. Noche (`zinc-950`), Geist, acento cian.
 
@@ -35,15 +35,21 @@ Tres familias, cargadas con `next/font/google` en `app/layout.tsx`:
 
 Escala por rol (no hay tokens numéricos; se usan utilidades):
 
-- **H1 landing**: `text-4xl sm:text-5xl md:text-6xl` (Geist medium / serif itálica).
-- **H1 `/foto`**: `text-5xl md:text-6xl` serif itálica, `leading-[1.05]`.
+- **H1 landing**: `text-4xl sm:text-5xl md:text-6xl` (Geist medium / serif romana).
+- **H1 `/foto`**: `text-5xl xl:text-6xl` serif romana, `leading-[1.05]` y
+  `text-balance` (sin saltos de línea forzados).
 - **H1 `/dev`**: `text-5xl sm:text-6xl` Geist medium, `tracking-tight`.
-- **H2**: `/foto` `text-4xl md:text-5xl` serif itálica · `/dev` `text-3xl md:text-4xl`.
-- **Cuerpo**: `text-base leading-relaxed`; secundarios `text-sm`.
+- **H2**: `/foto` `text-4xl md:text-5xl` serif romana · `/dev` `text-3xl md:text-4xl`.
+- **Cuerpo**: `text-base leading-relaxed`, `text-pretty` en prosa; secundarios `text-sm`.
 - **Kicker**: `text-xs uppercase tracking-[0.3em]` (uno por sección como máximo).
 - **Mono técnico**: `text-[11px] uppercase tracking-[0.3em]`.
 
-La serif itálica es la voz de fotografía; nunca se usa en `/dev`.
+La serif romana es la voz de fotografía; nunca se usa en `/dev`. Se usa la
+romana, no la itálica: la itálica serif de display se ha vuelto un patrón de
+plantilla (el detector de Impeccable la marca como `italic-serif-display`); la
+romana conserva el aire editorial y da más autoridad. La itálica ya no se
+carga en el sitio; solo sobrevive en los assets estáticos (`og.png` y favicon)
+hasta que se regeneren.
 
 ## 3. Color
 
@@ -154,7 +160,7 @@ Sobrio y con intención. Nada de animación decorativa.
 | ❌ Evitar | ✅ En su lugar |
 |---|---|
 | Mezclar cian o zinc en `/foto` | Paleta `stone` y serif |
-| Usar serif itálica en `/dev` | Geist medium + mono para datos |
+| Usar serif en `/dev` | Geist medium + mono para datos |
 | `<img>` o imágenes decorativas pre-hechas | `next/image` y CSS puro |
 | `opacity: 0` en SSR para “animar” | `panel-in` / reveal fail-open |
 | Animaciones por decorar | Movimiento solo para entrada, foco y hover |
