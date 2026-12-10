@@ -85,7 +85,7 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
         {...hoverProps}
         animate={{ flexGrow: flexGrow("dev") }}
         transition={panelTransition}
-        className="group relative flex min-h-0 flex-1 basis-0 overflow-hidden border-b border-zinc-800/80 bg-zinc-950 md:border-b-0 md:border-r"
+        className="theme-dev group relative flex min-h-0 flex-1 basis-0 overflow-hidden border-b border-zinc-800/80 bg-zinc-950 md:border-b-0 md:border-r"
       >
         {/* Fondo propio del lado dev: el campo de partículas sustituye al
             degradado de neón. Se clipa a esta mitad y no captura eventos. */}

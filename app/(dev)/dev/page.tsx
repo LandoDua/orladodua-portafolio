@@ -27,7 +27,7 @@ export default async function DevPage() {
               Orlando Duarte
             </h1>
 
-            <p className="panel-in panel-in-delay mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">
+            <p className="panel-in panel-in-delay mt-6 max-w-xl text-pretty text-lg leading-relaxed text-zinc-400">
               Construyo interfaces y APIs de punta a punta. React y Next.js
               delante, Python detrás — y todos los proyectos que ves abajo
               están desplegados, con el código abierto.
@@ -87,7 +87,7 @@ export default async function DevPage() {
                 <br />
                 en público
               </h2>
-              <p className="mt-5 leading-relaxed text-zinc-400">
+              <p className="mt-5 text-pretty leading-relaxed text-zinc-400">
                 Ingeniero en Sistemas Computacionales en Durango, antes de la
                 era vibecoding. Todo lo que construyo vive en GitHub: repos
                 activos, ramas en desarrollo y despliegues automáticos.

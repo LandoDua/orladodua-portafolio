@@ -89,7 +89,7 @@ Portafolio web híbrido bajo un mismo dominio con dos mini-sitios:
 - [x] Hover: expansión (`flex-grow` 1 → 1.45) + revelado de paleta (campo de partículas en dev ↔ crema en foto); el campo dev corre tapado por un velo `bg-zinc-950` que se desvanece al expandir
 - [x] Transición con Framer Motion hacia `/foto` y `/dev` (panel elegido se expande, contenido se desvanece, navegación a los 550 ms; con `useReducedMotion` la navegación es inmediata)
 - [x] Íconos Lucide: Cámara (der.) y Monitor (izq.)
-- [x] Tipografía base: **Geist** (sans) + **Instrument Serif romana** (display, lado foto) vía `next/font`; utility `font-display`
+- [x] Tipografía base: **Geist** (sans de `/foto` y nombre), **IBM Plex Sans/Mono** (voz de `/dev`) + **Instrument Serif romana** (display, lado foto) vía `next/font`; utility `font-display`
 - [x] Hint "Entrar" se revela también con teclado (`group-focus-within`), outline `focus-visible`
 - [x] Entrada animada (fade-in/slide-up) con **CSS puro** (`.panel-in` en `globals.css`), no Framer: el texto del SSR nunca lleva `opacity:0`, así es visible aunque el JS no llegue a hidratar
 - [x] Nombre **"ORLANDO DUARTE"** sobre la costura: **una sola copia** fija al centro del viewport con `mix-blend-difference` (blanca sobre el panel dev, casi negra sobre el foto). La costura se mueve por debajo al expandir un panel y las letras se invierten al cruzarla, sin desplazar el nombre; puro CSS, sin JS. Geist mayúsculas espaciadas (`text-xl → xl:text-5xl`), `.panel-in-delay` e `is-leaving` al navegar; contenido de paneles en diagonal solo en `md:` (dev `md:items-start md:pt-16`, foto `md:items-end md:pb-16`)
@@ -237,7 +237,7 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Chevron del `<select>`** de contacto. `ChevronDown` absoluto + `pr-8`; antes era `appearance-none` sin icono y no parecía desplegable.
 - [x] **Nombre en la costura.** Una sola copia fija al centro del viewport con `mix-blend-difference`: blanca sobre `zinc-950` y casi negra sobre `stone-50`. Al expandir un panel la costura se mueve por debajo y las letras se invierten al cruzarla; el nombre no se desplaza. En 2026-12-09 se corrigió la regresión de `c2788d4` (dos copias ancladas a la costura: el nombre se movía y nunca cambiaba de color). Al ser un solo elemento centrado, el corte móvil queda exacto al 50 % sin compensar bordes de 1 px.
 - [x] **Kickers redundantes.** Se retiraron "Portafolio" (→ Galería) y los dos "Contacto" (→ Hablemos / ¿Construimos algo?). Se conservan "Fotógrafo", "Servicios", "Proyectos" y "GitHub".
-- [x] **`DESIGN.md`.** Sistema visual documentado: concepto de la costura, tipografía (Geist / Geist Mono / Instrument Serif), paletas `stone` vs `zinc`, ritmo de layout, movimiento (incluido reduced motion y fail-open), superficies, imágenes y reglas de a11y. Incluye la tabla de "qué no hacer".
+- [x] **`DESIGN.md`.** Sistema visual documentado: concepto de la costura, tipografía (Geist / IBM Plex Sans / IBM Plex Mono / Instrument Serif), paletas `stone` vs `zinc`, ritmo de layout, movimiento (incluido reduced motion y fail-open), superficies, imágenes y reglas de a11y. Incluye la tabla de "qué no hacer".
 
 > **Medición del nombre:** verificado con Chrome headless a 390 y 320 px — con la copia única centrada por flexbox, la costura parte el cap-height al 50 % exacto y el nombre queda fijo (x constante) con la costura moviéndose por debajo.
 
@@ -247,7 +247,14 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Hero sin `<br>` forzado.** `text-balance` + `text-5xl xl:text-6xl`: 3 líneas en móvil/tablet y 2 líneas desde 1024 px (60 px a partir de `xl`), sin la línea huérfana "intención,". Verificado a 320/390/768/1024/1440.
 - [x] **Wordmark, H2, nombres de paquete y 404** también en romana, para que el sistema sea coherente. La tarjeta clara del proyecto fotográfico en `/dev` sigue la misma regla.
 - [ ] **`og.png` y favicon** siguen compuestos con la itálica: regenerarlos si se quiere consistencia total en el branding compartido.
-- [ ] **Geist sigue marcada como `overused-font`.** Revisar más adelante; el candidato natural es cambiar el lado `/dev` (IBM Plex, Instrument Sans…), no la serif.
+- [x] **Geist deja de ser la voz de `/dev` (2026-12-10).** El detector la marcaba como `overused-font`. Se sustituye por **IBM Plex Sans** (400/500) + **IBM Plex Mono** en todo el lado dev, la mitad dev de la landing y el 404. Geist se queda solo como cuerpo de `/foto` y nombre sobre la costura.
+- [ ] **`/foto` sigue disparando `overused-font`**: Geist es el 96 % del texto de la página. Candidato natural: **Instrument Sans** como cuerpo de `/foto` (pareja de la serif) si se quiere eliminar también ahí.
+
+### Post-lanzamiento — Bloque 6: voz IBM Plex en `/dev` (2026-12-10)
+
+- [x] **`theme-dev` como ámbito tipográfico.** `@theme inline` compila `font-sans` a la variable de Geist, así que redefinir `--font-sans` dentro de un scope no sirve. `globals.css` pasa por `--font-ui`/`--font-code`: `:root` los apunta a Geist y `.theme-dev` a Plex. Aplicado al route group `(dev)`, al panel dev de la landing y a la mitad dev del 404.
+- [x] **Escala sin cambios.** Plex 400/500 cubre los pesos usados (`font-medium` = 500); la mono entra en la terminal de GitHub. Verificado el `font-family` computado en `/dev`, `/foto` y `/`.
+- [x] **El detector deja de marcar `overused-font` en `/dev`**; se mantienen los mismos kickers que en `/foto`.
 
 ## 6. Skills de agentes instaladas
 

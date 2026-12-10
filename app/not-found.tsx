@@ -27,7 +27,7 @@ export default function NotFound() {
       <Link
         href="/dev"
         aria-label="Ir al portafolio de desarrollo"
-        className="group flex flex-1 basis-0 items-center justify-center gap-3 bg-zinc-950 px-6 py-16 text-white transition-colors hover:bg-zinc-900 focus-visible:outline-2 focus-visible:-outline-offset-8 focus-visible:outline-cyan-400 md:justify-end md:px-10"
+        className="theme-dev group flex flex-1 basis-0 items-center justify-center gap-3 bg-zinc-950 px-6 py-16 text-white transition-colors hover:bg-zinc-900 focus-visible:outline-2 focus-visible:-outline-offset-8 focus-visible:outline-cyan-400 md:justify-end md:px-10"
       >
         <Monitor
           aria-hidden

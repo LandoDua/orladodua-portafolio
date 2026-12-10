@@ -9,7 +9,8 @@ Un solo dominio con dos identidades opuestas unidas por una **costura**:
 
 - **`/foto`** — claro, cálido, editorial. Papel (`stone-50`), serif romana,
   espacio en blanco.
-- **`/dev`** — oscuro, técnico, preciso. Noche (`zinc-950`), Geist, acento cian.
+- **`/dev`** — oscuro, técnico, preciso. Noche (`zinc-950`), IBM Plex Sans y
+  Plex Mono, acento cian.
 
 La landing es el manifiesto: pantalla partida 50/50 y el nombre de Orlando
 cruzando la línea, blanco sobre lo oscuro y casi negro sobre lo claro.
@@ -25,20 +26,28 @@ aislada y sin propagarse a los componentes vecinos.
 
 ## 2. Tipografía
 
-Tres familias, cargadas con `next/font/google` en `app/layout.tsx`:
+Cuatro familias, cargadas con `next/font/google` en `app/layout.tsx`:
 
 | Rol | Familia | Token / clase | Uso |
 |---|---|---|---|
-| Texto e interfaz | **Geist** | `--font-geist-sans` · `font-sans` | párrafos, nav, botones, todo `/dev` |
-| Datos y código | **Geist Mono** | `--font-geist-mono` · `font-mono` | URL de la OG, detalles técnicos |
-| Editorial | **Instrument Serif** | `--font-instrument` · `font-display` | titulares de `/foto`, nombre en la landing |
+| Texto e interfaz (foto) | **Geist** | `--font-geist-sans` · `font-sans` por defecto | párrafos de `/foto`, nombre sobre la costura |
+| Texto e interfaz (dev) | **IBM Plex Sans** | `--font-plex-sans` · `font-sans` dentro de `.theme-dev` | todo `/dev`, mitad dev de la landing, 404 |
+| Datos y código | **IBM Plex Mono** | `--font-plex-mono` · `font-mono` dentro de `.theme-dev` | terminal, detalles técnicos |
+| Editorial | **Instrument Serif** | `--font-instrument` · `font-display` | titulares de `/foto`, «Fotógrafo» y la tarjeta clara |
+
+El cambio de voz por ámbito no se hace redefiniendo `--font-sans` a secas:
+`@theme inline` compila el valor de Geist dentro de las utilidades. Por eso
+`globals.css` define `--font-ui`/`--font-code` en `:root` (Geist) y `.theme-dev`
+los sustituye por Plex; `font-sans`/`font-mono` apuntan a esas variables y
+respetan el ámbito. Así la landing puede tener una mitad Geist y otra Plex sin
+que ninguna utilidad se escape.
 
 Escala por rol (no hay tokens numéricos; se usan utilidades):
 
-- **H1 landing**: `text-4xl sm:text-5xl md:text-6xl` (Geist medium / serif romana).
+- **H1 landing**: `text-4xl sm:text-5xl md:text-6xl` (Plex medium / serif romana).
 - **H1 `/foto`**: `text-5xl xl:text-6xl` serif romana, `leading-[1.05]` y
   `text-balance` (sin saltos de línea forzados).
-- **H1 `/dev`**: `text-5xl sm:text-6xl` Geist medium, `tracking-tight`.
+- **H1 `/dev`**: `text-5xl sm:text-6xl` Plex medium, `tracking-tight`.
 - **H2**: `/foto` `text-4xl md:text-5xl` serif romana · `/dev` `text-3xl md:text-4xl`.
 - **Cuerpo**: `text-base leading-relaxed`, `text-pretty` en prosa; secundarios `text-sm`.
 - **Kicker**: `text-xs uppercase tracking-[0.3em]` (uno por sección como máximo).
@@ -160,7 +169,7 @@ Sobrio y con intención. Nada de animación decorativa.
 | ❌ Evitar | ✅ En su lugar |
 |---|---|
 | Mezclar cian o zinc en `/foto` | Paleta `stone` y serif |
-| Usar serif en `/dev` | Geist medium + mono para datos |
+| Usar serif en `/dev` | Plex medium + Plex Mono para datos |
 | `<img>` o imágenes decorativas pre-hechas | `next/image` y CSS puro |
 | `opacity: 0` en SSR para “animar” | `panel-in` / reveal fail-open |
 | Animaciones por decorar | Movimiento solo para entrada, foco y hover |
