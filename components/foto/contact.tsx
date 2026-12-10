@@ -52,10 +52,10 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <div className="grid gap-12 md:grid-cols-2 md:gap-20">
           <Reveal>
-            <h2 className="font-display text-4xl italic md:text-5xl">
+            <h2 className="font-display text-4xl md:text-5xl">
               Hablemos
             </h2>
-            <p className="mt-5 max-w-md leading-relaxed text-stone-600">
+            <p className="mt-5 max-w-md text-pretty leading-relaxed text-stone-600">
               Cuéntame qué quieres recordar. Respondo personalmente con
               disponibilidad y una cotización para tu sesión o evento.
             </p>

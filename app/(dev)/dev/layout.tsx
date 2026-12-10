@@ -26,7 +26,7 @@ export default async function DevLayout({
   const year = await getYear();
 
   return (
-    <div className="relative flex min-h-dvh flex-col bg-zinc-950 text-white">
+    <div className="theme-dev relative flex min-h-dvh flex-col bg-zinc-950 text-white">
       {/* Fondo decorativo: deriva de puntos detrás de todo el lado dev. */}
       <GravityField />
 

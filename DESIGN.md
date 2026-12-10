@@ -7,9 +7,10 @@ valor cambia, actualízalo aquí. La fuente de verdad del producto es `PLAN.md`.
 
 Un solo dominio con dos identidades opuestas unidas por una **costura**:
 
-- **`/foto`** — claro, cálido, editorial. Papel (`stone-50`), serif itálica,
-  espacio en blanco.
-- **`/dev`** — oscuro, técnico, preciso. Noche (`zinc-950`), Geist, acento cian.
+- **`/foto`** — claro, cálido, editorial. Papel (`stone-50`), serif romana e
+  Instrument Sans, espacio en blanco.
+- **`/dev`** — oscuro, técnico, preciso. Noche (`zinc-950`), IBM Plex Sans y
+  Plex Mono, acento cian.
 
 La landing es el manifiesto: pantalla partida 50/50 y el nombre de Orlando
 cruzando la línea, blanco sobre lo oscuro y casi negro sobre lo claro.
@@ -25,25 +26,48 @@ aislada y sin propagarse a los componentes vecinos.
 
 ## 2. Tipografía
 
-Tres familias, cargadas con `next/font/google` en `app/layout.tsx`:
+Cuatro familias, cargadas con `next/font/google` en `app/layout.tsx`:
 
 | Rol | Familia | Token / clase | Uso |
 |---|---|---|---|
-| Texto e interfaz | **Geist** | `--font-geist-sans` · `font-sans` | párrafos, nav, botones, todo `/dev` |
-| Datos y código | **Geist Mono** | `--font-geist-mono` · `font-mono` | URL de la OG, detalles técnicos |
-| Editorial | **Instrument Serif** | `--font-instrument` · `font-display` | titulares de `/foto`, nombre en la landing |
+| Texto e interfaz (foto) | **Instrument Sans** | `--font-instrument-sans` · `font-sans` por defecto | párrafos de `/foto`, nombre sobre la costura |
+| Texto e interfaz (dev) | **IBM Plex Sans** | `--font-plex-sans` · `font-sans` dentro de `.theme-dev` | todo `/dev`, mitad dev de la landing, 404 |
+| Datos y código | **IBM Plex Mono** | `--font-plex-mono` · `font-mono` dentro de `.theme-dev` | terminal, detalles técnicos |
+| Editorial | **Instrument Serif** | `--font-instrument` · `font-display` | titulares de `/foto`, «Fotógrafo» y la tarjeta clara |
+
+El cambio de voz por ámbito no se hace redefiniendo `--font-sans` a secas:
+`@theme inline` compila el valor de Instrument Sans dentro de las utilidades.
+Por eso `globals.css` define `--font-ui`/`--font-code` en `:root` (Instrument
+Sans / Plex Mono) y `.theme-dev` los sustituye por Plex; `font-sans`/`font-mono`
+apuntan a esas variables y respetan el ámbito. Así la landing puede tener una
+mitad Instrument Sans y otra Plex sin que ninguna utilidad se escape.
 
 Escala por rol (no hay tokens numéricos; se usan utilidades):
 
-- **H1 landing**: `text-4xl sm:text-5xl md:text-6xl` (Geist medium / serif itálica).
-- **H1 `/foto`**: `text-5xl md:text-6xl` serif itálica, `leading-[1.05]`.
-- **H1 `/dev`**: `text-5xl sm:text-6xl` Geist medium, `tracking-tight`.
-- **H2**: `/foto` `text-4xl md:text-5xl` serif itálica · `/dev` `text-3xl md:text-4xl`.
-- **Cuerpo**: `text-base leading-relaxed`; secundarios `text-sm`.
-- **Kicker**: `text-xs uppercase tracking-[0.3em]` (uno por sección como máximo).
+- **H1 landing**: `text-4xl sm:text-5xl md:text-6xl` (Plex medium / serif romana).
+- **H1 `/foto`**: `text-5xl xl:text-6xl` serif romana, `leading-[1.05]` y
+  `text-balance` (sin saltos de línea forzados).
+- **H1 `/dev`**: `text-5xl sm:text-6xl` Plex medium, `tracking-tight`.
+- **H2**: `/foto` `text-4xl md:text-5xl` serif romana · `/dev` `text-3xl md:text-4xl`.
+- **Cuerpo**: `text-base leading-relaxed`, `text-pretty` en prosa; secundarios `text-sm`.
+- **Sin kickers**: ningún titular lleva una etiqueta en mayúsculas encima; el
+  titular carga el peso. Las mayúsculas espaciadas se reservan para etiquetas de
+  formulario, badges y metadatos, nunca como bloque suelto sobre un H1/H2.
 - **Mono técnico**: `text-[11px] uppercase tracking-[0.3em]`.
 
-La serif itálica es la voz de fotografía; nunca se usa en `/dev`.
+La serif romana es la voz de fotografía; nunca se usa en `/dev`. Se usa la
+romana, no la itálica: la itálica serif de display se ha vuelto un patrón de
+plantilla (el detector de Impeccable la marca como `italic-serif-display`); la
+romana conserva el aire editorial y da más autoridad. La itálica ya no se
+carga en el sitio ni en los assets estáticos: la tarjeta social y el favicon
+usan la romana.
+
+**Instrument Sans** es la pareja sans de la serif (misma familia tipográfica,
+sin serif). El detector la marca como `overused-font` (es una sans de Google
+muy extendida); se silenció con una excepción **puntual por valor** en
+`.impeccable/config.json` (`overused-font=instrument sans`, con motivo), no
+apagando la regla entera. Lo que distingue a `/foto` es la pareja con la serif
+y el ritmo del layout, no la exclusividad del tipo. Geist queda fuera del sitio.
 
 ## 3. Color
 
@@ -139,6 +163,8 @@ Sobrio y con intención. Nada de animación decorativa.
 - LQIP de Sanity como placeholder cuando exista; `priority` solo en el héroe.
 - Aspect ratios estables (`aspect-[3/4]`, `aspect-video`) para evitar saltos.
 - La tarjeta social vive en `public/og.png` (1200×630), composición split.
+  Se genera desde `scripts/og-card.html` con Chrome headless (comando en el
+  comentario del propio HTML); el retrato es `scripts/og-portrait.png`.
 
 ## 8. Accesibilidad
 
@@ -154,12 +180,12 @@ Sobrio y con intención. Nada de animación decorativa.
 | ❌ Evitar | ✅ En su lugar |
 |---|---|
 | Mezclar cian o zinc en `/foto` | Paleta `stone` y serif |
-| Usar serif itálica en `/dev` | Geist medium + mono para datos |
+| Usar serif en `/dev` | Plex medium + Plex Mono para datos |
 | `<img>` o imágenes decorativas pre-hechas | `next/image` y CSS puro |
 | `opacity: 0` en SSR para “animar” | `panel-in` / reveal fail-open |
 | Animaciones por decorar | Movimiento solo para entrada, foco y hover |
 | Radios grandes o sombras difusas | Esquinas rectas y sombras de 1–3 px |
-| Kickers en todas las secciones | Uno por sección, solo si aporta |
+| Kickers sobre los titulares | El titular se explica solo |
 
 ## 10. Referencias
 

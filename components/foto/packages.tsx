@@ -56,17 +56,14 @@ export function Packages() {
     >
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <Reveal className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-            Servicios
-          </p>
-          <h2 className="mt-3 font-display text-4xl italic md:text-5xl">
+          <h2 className="font-display text-4xl md:text-5xl">
             Paquetes
           </h2>
-          <p className="mt-5 leading-relaxed text-stone-600">
+          <p className="mt-5 text-pretty leading-relaxed text-stone-600">
             Tres puntos de partida para cotizar. Cada sesión se adapta a lo que
             necesites: escríbeme y armamos algo a tu medida.
           </p>
-          <p className="mt-4 leading-relaxed text-stone-600">
+          <p className="mt-4 text-pretty leading-relaxed text-stone-600">
             Si nunca te han tomado fotos, tranquilo: te acompaño pose por pose y
             lo hacemos a tu ritmo.
           </p>
@@ -87,7 +84,7 @@ export function Packages() {
                     Recomendado
                   </span>
                 )}
-                <h3 className="font-display text-2xl italic">{pkg.name}</h3>
+                <h3 className="font-display text-2xl">{pkg.name}</h3>
                 <p className="mt-4 text-3xl font-medium tracking-tight">
                   {pkg.price}
                 </p>
@@ -109,7 +106,7 @@ export function Packages() {
                   <p className="text-[11px] uppercase tracking-[0.2em] text-stone-500">
                     Ideal para
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
+                  <p className="mt-1.5 text-pretty text-xs leading-relaxed text-stone-600">
                     {pkg.recommendation}
                   </p>
                 </div>

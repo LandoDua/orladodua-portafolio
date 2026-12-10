@@ -40,7 +40,7 @@ export function DevContact() {
             <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">
               ¿Construimos algo?
             </h2>
-            <p className="mt-5 max-w-md leading-relaxed text-zinc-400">
+            <p className="mt-5 max-w-md text-pretty leading-relaxed text-zinc-400">
               Escríbeme sobre tu proyecto, una idea o una vacante. Respondo
               personalmente, sin formularios ni intermediarios.
             </p>

@@ -85,7 +85,7 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
         {...hoverProps}
         animate={{ flexGrow: flexGrow("dev") }}
         transition={panelTransition}
-        className="group relative flex min-h-0 flex-1 basis-0 overflow-hidden border-b border-zinc-800/80 bg-zinc-950 md:border-b-0 md:border-r"
+        className="theme-dev group relative flex min-h-0 flex-1 basis-0 overflow-hidden border-b border-zinc-800/80 bg-zinc-950 md:border-b-0 md:border-r"
       >
         {/* Fondo propio del lado dev: el campo de partículas sustituye al
             degradado de neón. Se clipa a esta mitad y no captura eventos. */}
@@ -149,7 +149,7 @@ export default function SplitScreen({ resetKey }: { resetKey?: string }) {
             className="h-10 w-10 text-stone-500 transition-colors duration-500 group-hover:text-stone-900"
             strokeWidth={1.25}
           />
-          <h1 className="font-display text-4xl italic text-stone-900 sm:text-5xl md:text-6xl">
+          <h1 className="font-display text-4xl text-stone-900 sm:text-5xl md:text-6xl">
             Fotógrafo
           </h1>
           <p className="text-[11px] uppercase tracking-[0.35em] text-stone-500">

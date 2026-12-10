@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown, Monitor } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { getGithubActivity } from "@/lib/github";
 import { PROJECTS } from "@/lib/projects";
 import { DevContact } from "@/components/dev/dev-contact";
@@ -16,21 +16,14 @@ export default async function DevPage() {
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-6xl px-6 pb-16 pt-16 md:pb-24 md:pt-24">
           <div className="max-w-2xl">
-            <div className="panel-in">
-              <span className="inline-flex items-center gap-3 border border-zinc-800 bg-zinc-900/60 px-4 py-1.5 text-[11px] uppercase tracking-[0.3em] text-cyan-400">
-                <Monitor aria-hidden className="h-3.5 w-3.5" strokeWidth={1.5} />
-                Desarrollador Full-Stack
-              </span>
-            </div>
-
-            <h1 className="panel-in panel-in-delay mt-7 text-5xl font-medium tracking-tight text-white sm:text-6xl">
+            <h1 className="panel-in text-5xl font-medium tracking-tight text-white sm:text-6xl">
               Orlando Duarte
             </h1>
 
-            <p className="panel-in panel-in-delay mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">
-              Construyo interfaces y APIs de punta a punta. React y Next.js
-              delante, Python detrás — y todos los proyectos que ves abajo
-              están desplegados, con el código abierto.
+            <p className="panel-in panel-in-delay mt-6 max-w-xl text-pretty text-lg leading-relaxed text-zinc-400">
+              Desarrollador full-stack. Construyo interfaces y APIs de punta a
+              punta: React y Next.js delante, Python detrás — y todos los
+              proyectos que ves abajo están desplegados, con el código abierto.
             </p>
 
             <div className="panel-in panel-in-delay mt-9 flex flex-wrap items-center gap-5">
@@ -56,10 +49,7 @@ export default async function DevPage() {
       <section id="proyectos" className="scroll-mt-20">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.3em] text-cyan-400">
-              Proyectos
-            </p>
-            <h2 className="mt-3 text-3xl font-medium tracking-tight text-white md:text-4xl">
+            <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">
               Trabajo real, en producción
             </h2>
           </Reveal>
@@ -79,15 +69,12 @@ export default async function DevPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <div className="grid items-start gap-12 md:grid-cols-[1fr_1.5fr] md:gap-16">
             <Reveal>
-              <p className="text-xs uppercase tracking-[0.3em] text-cyan-400">
-                GitHub
-              </p>
-              <h2 className="mt-3 text-3xl font-medium tracking-tight text-white md:text-4xl">
+              <h2 className="text-3xl font-medium tracking-tight text-white md:text-4xl">
                 El código,
                 <br />
                 en público
               </h2>
-              <p className="mt-5 leading-relaxed text-zinc-400">
+              <p className="mt-5 text-pretty leading-relaxed text-zinc-400">
                 Ingeniero en Sistemas Computacionales en Durango, antes de la
                 era vibecoding. Todo lo que construyo vive en GitHub: repos
                 activos, ramas en desarrollo y despliegues automáticos.
