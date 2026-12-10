@@ -4,9 +4,11 @@ import type { Metadata } from "next";
 export const SITE_NAME = "Orlando Duarte";
 export const SITE_URL = "https://orladodua-portafolio.vercel.app";
 
-/** Tarjeta social compartida por todas las rutas (1200×630). */
+/** Tarjeta social compartida por todas las rutas (1200×630).
+ *  `?v=` fuerza a WhatsApp/X/Facebook a pedirla de nuevo al cambiar el diseño
+ *  (esos clientes cachean por URL). Súbelo cuando se regenere `public/og.png`. */
 export const OG_IMAGE = {
-  url: "/og.png",
+  url: "/og.png?v=2",
   width: 1200,
   height: 630,
   type: "image/png",

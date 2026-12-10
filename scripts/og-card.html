@@ -98,14 +98,18 @@
         color: #71717a;
       }
 
-      /* —— Retrato: borde recto, sangre por arriba y por la derecha —— */
+      /* —— Retrato: sangra por arriba y por la derecha, y se funde con el
+         papel por la izquierda y por abajo (alfa incrustado en el PNG) —— */
       .portrait {
         position: absolute;
         top: 0;
         right: 0;
-        width: 440px;
-        height: 298px;
+        width: 500px;
+        height: 330px;
         object-fit: cover;
+        object-position: 50% 0;
+        /* Multiply: los blancos del retrato se igualan al papel (sin halo) */
+        mix-blend-mode: multiply;
       }
 
       /* —— Nombre sobre la costura (blanco y negro a la vez) —— */
@@ -113,7 +117,7 @@
         position: absolute;
         left: 0;
         right: 0;
-        top: 336px;
+        top: 344px;
         text-align: center;
         font-weight: 500;
         font-size: 40px;
