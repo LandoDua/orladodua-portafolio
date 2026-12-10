@@ -15,10 +15,7 @@ export function Hero({ photo }: HeroProps) {
       <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
         {/* Entrada con CSS puro (.panel-in): visible aunque no llegue el JS */}
         <div className="panel-in">
-          <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-            Fotógrafo
-          </p>
-          <h1 className="mt-5 font-display text-balance text-5xl leading-[1.05] xl:text-6xl">
+          <h1 className="font-display text-balance text-5xl leading-[1.05] xl:text-6xl">
             Fotografía con intención, hecha para recordarse.
           </h1>
           <p className="mt-6 max-w-xl text-pretty leading-relaxed text-stone-600">

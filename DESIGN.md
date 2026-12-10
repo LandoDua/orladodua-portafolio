@@ -50,7 +50,9 @@ Escala por rol (no hay tokens numéricos; se usan utilidades):
 - **H1 `/dev`**: `text-5xl sm:text-6xl` Plex medium, `tracking-tight`.
 - **H2**: `/foto` `text-4xl md:text-5xl` serif romana · `/dev` `text-3xl md:text-4xl`.
 - **Cuerpo**: `text-base leading-relaxed`, `text-pretty` en prosa; secundarios `text-sm`.
-- **Kicker**: `text-xs uppercase tracking-[0.3em]` (uno por sección como máximo).
+- **Sin kickers**: ningún titular lleva una etiqueta en mayúsculas encima; el
+  titular carga el peso. Las mayúsculas espaciadas se reservan para etiquetas de
+  formulario, badges y metadatos, nunca como bloque suelto sobre un H1/H2.
 - **Mono técnico**: `text-[11px] uppercase tracking-[0.3em]`.
 
 La serif romana es la voz de fotografía; nunca se usa en `/dev`. Se usa la
@@ -174,7 +176,7 @@ Sobrio y con intención. Nada de animación decorativa.
 | `opacity: 0` en SSR para “animar” | `panel-in` / reveal fail-open |
 | Animaciones por decorar | Movimiento solo para entrada, foco y hover |
 | Radios grandes o sombras difusas | Esquinas rectas y sombras de 1–3 px |
-| Kickers en todas las secciones | Uno por sección, solo si aporta |
+| Kickers sobre los titulares | El titular se explica solo |
 
 ## 10. Referencias
 

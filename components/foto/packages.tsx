@@ -56,10 +56,7 @@ export function Packages() {
     >
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <Reveal className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.3em] text-stone-500">
-            Servicios
-          </p>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl">
+          <h2 className="font-display text-4xl md:text-5xl">
             Paquetes
           </h2>
           <p className="mt-5 text-pretty leading-relaxed text-stone-600">

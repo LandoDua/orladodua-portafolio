@@ -256,6 +256,13 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Escala sin cambios.** Plex 400/500 cubre los pesos usados (`font-medium` = 500); la mono entra en la terminal de GitHub. Verificado el `font-family` computado en `/dev`, `/foto` y `/`.
 - [x] **El detector deja de marcar `overused-font` en `/dev`**; se mantienen los mismos kickers que en `/foto`.
 
+### Post-lanzamiento — Bloque 7: fuera los kickers (2026-12-10)
+
+- [x] **Se retiran las cinco etiquetas en mayúsculas que iban sobre un titular:** «Fotógrafo» (hero de `/foto`), «Servicios» (Paquetes), el chip «Desarrollador Full-Stack» (hero de `/dev`), «Proyectos» y «GitHub». Impeccable las marca como `hero-eyebrow-chip` y `kicker-above-heading`: son el patrón por defecto de hero generado y no aportaban nada que el titular no dijera.
+- [x] **El rol del hero dev no se pierde:** «Desarrollador full-stack» abre ahora el párrafo de entrada. El H1 vuelve a ser lo primero que se lee.
+- [x] **Regla en `DESIGN.md`:** sin kickers; las mayúsculas espaciadas quedan para etiquetas de formulario, badges y metadatos.
+- [x] **`/dev` baja a 0 anti-patrones** en el detector; `/foto` queda con los dos avisos reales (`overused-font` y las leyendas de la galería).
+
 ## 6. Skills de agentes instaladas
 
 | Skill | Fuente en `habilidades_de_agentes.md` |
