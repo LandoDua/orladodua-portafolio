@@ -270,6 +270,11 @@ Contexto: la primera tirada (159 docs) se subió por script; a futuro se agregar
 - [x] **Verificado a 390/768/1440.** El H1 sigue en 3 líneas en móvil/tablet y 2 desde 1024 px; la prosa no gana líneas huérfanas.
 - [ ] **Único aviso real restante en `/foto`:** `content-hidden-at-rest` por las leyendas de categoría de la galería (aparecen al hover y siempre en táctil).
 
+### Post-lanzamiento — Bloque 9: excepción de `overused-font` (2026-12-10)
+
+- [x] **`overused-font=instrument sans` silenciado con la vía estrecha de la skill:** `impeccable hooks ignore-value overused-font "Instrument Sans" --shared --reason "User confirmed Instrument Sans is intentional: it pairs with Instrument Serif on /foto"`. Queda en `.impeccable/config.json` (`detector.ignoreValues`), revisable y versionado; la regla sigue activa para cualquier otra fuente.
+- [x] **Resultado del detector:** `/` 0 · `/dev` 0 · `/foto` 1 (`content-hidden-at-rest`, las leyendas de la galería).
+
 ## 6. Skills de agentes instaladas
 
 | Skill | Fuente en `habilidades_de_agentes.md` |

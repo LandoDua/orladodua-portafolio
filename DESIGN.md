@@ -63,10 +63,11 @@ carga en el sitio; solo sobrevive en los assets estáticos (`og.png` y favicon)
 hasta que se regeneren.
 
 **Instrument Sans** es la pareja sans de la serif (misma familia tipográfica,
-sin serif). El detector sigue marcando `overused-font` porque también es una
-sans de Google muy extendida; se acepta como decisión editorial: lo que
-distingue a `/foto` es la pareja con la serif y el ritmo del layout, no la
-exclusividad del tipo. Geist queda fuera del sitio.
+sin serif). El detector la marca como `overused-font` (es una sans de Google
+muy extendida); se silenció con una excepción **puntual por valor** en
+`.impeccable/config.json` (`overused-font=instrument sans`, con motivo), no
+apagando la regla entera. Lo que distingue a `/foto` es la pareja con la serif
+y el ritmo del layout, no la exclusividad del tipo. Geist queda fuera del sitio.
 
 ## 3. Color
 
