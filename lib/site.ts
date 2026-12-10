@@ -8,7 +8,7 @@ export const SITE_URL = "https://orladodua-portafolio.vercel.app";
  *  `?v=` fuerza a WhatsApp/X/Facebook a pedirla de nuevo al cambiar el diseño
  *  (esos clientes cachean por URL). Súbelo cuando se regenere `public/og.png`. */
 export const OG_IMAGE = {
-  url: "/og.png?v=2",
+  url: "/og.png?v=3",
   width: 1200,
   height: 630,
   type: "image/png",
